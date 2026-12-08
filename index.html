@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>aycinLearn - LMS Mobile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; user-select: none; margin: 0; padding: 0; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 h-screen w-screen overflow-hidden flex flex-col">
+
+<!-- Full-Screen Mobile App Container -->
+<div id="app-container" class="w-full h-full bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col relative">
+
+    <!-- 0. SPLASH SCREEN -->
+    <div id="screen-splash" class="absolute inset-0 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 z-50 flex flex-col justify-between p-8 text-center text-white">
+        <div class="flex justify-end">
+            <button onclick="openManualBookModal()" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-xl text-[11px] font-bold flex items-center space-x-1.5 border border-white/15">
+                <i class="fa-solid fa-book text-amber-400"></i>
+                <span>Manual Book</span>
+            </button>
+        </div>
+
+        <div class="my-auto space-y-6">
+            <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-3xl rotate-12 blur-lg opacity-70 animate-pulse"></div>
+                <div class="relative w-24 h-24 bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-600 rounded-3xl flex items-center justify-center text-white shadow-2xl border border-white/20">
+                    <i class="fa-solid fa-graduation-cap text-4xl"></i>
+                </div>
+            </div>
+
+            <div>
+                <h1 class="text-3xl font-black tracking-tight">aycin<span class="text-indigo-400">Learn</span></h1>
+                <p class="text-xs text-indigo-200/80 mt-1">Learning Management System • PTI UNESA</p>
+            </div>
+        </div>
+
+        <div class="space-y-3 pb-4">
+            <button onclick="goToLoginScreen()" class="w-full py-3.5 bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-bold text-xs rounded-2xl shadow-xl shadow-indigo-500/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
+                <span>Mulai Sekarang</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. LOGIN SCREEN (MAHASISWA & DOSEN) -->
+    <div id="screen-login" class="absolute inset-0 bg-white dark:bg-slate-950 z-40 hidden flex flex-col justify-between p-6 pt-6 overflow-y-auto">
+        <div class="flex justify-end">
+            <button type="button" onclick="openManualBookModal()" class="px-3 py-1.5 bg-indigo-50 dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 rounded-xl text-[11px] font-bold flex items-center space-x-1.5 border border-indigo-100 dark:border-slate-800">
+                <i class="fa-solid fa-book"></i>
+                <span>Manual Book</span>
+            </button>
+        </div>
+
+        <div class="space-y-4 text-center my-auto">
+            <div class="w-16 h-16 mx-auto bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Selamat Datang Kembali!</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Pilih peran dan masuk ke akun aycinLearn</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <button type="button" id="role-btn-mahasiswa" onclick="setLoginRole('mahasiswa')" class="py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Mahasiswa</span>
+                </button>
+                <button type="button" id="role-btn-dosen" onclick="setLoginRole('dosen')" class="py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Dosen</span>
+                </button>
+            </div>
+
+            <div class="space-y-3 pt-1 text-left">
+                <div>
+                    <label id="login-email-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Email Mahasiswa / Google</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-regular fa-envelope"></i>
+              </span>
+                        <input type="email" id="login-email" value="25050974180@mhs.unesa.ac.id" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Kata Sandi</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+                        <input type="password" id="login-pass" value="cintapti2026" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                        <button type="button" onclick="togglePasswordVisibility('login-pass', 'icon-eye-login')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
+                            <i id="icon-eye-login" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-end mt-1.5">
+                        <button type="button" onclick="showAppToast('Tautan reset kata sandi telah dikirim ke email Anda.')" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Lupa sandi?</button>
+                    </div>
+                </div>
+
+                <button onclick="handleLogin()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
+                    <span id="login-submit-text">Masuk sebagai Mahasiswa</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                    <span class="flex-shrink mx-4 text-[10px] text-slate-400 uppercase font-semibold">Atau</span>
+                    <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                </div>
+
+                <button onclick="openGooglePickerModal()" class="w-full py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl flex items-center justify-center space-x-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm">
+                    <i class="fa-brands fa-google text-rose-500 text-sm"></i>
+                    <span>Lanjutkan dengan Google</span>
+                </button>
+
+                <div class="pt-2 text-center">
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Belum punya akun?
+                        <button type="button" onclick="goToRegisterScreen()" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Buat akun</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1B. REGISTER / BUAT AKUN SCREEN -->
+    <div id="screen-register" class="absolute inset-0 bg-white dark:bg-slate-950 z-40 hidden flex flex-col justify-between p-6 pt-6 overflow-y-auto">
+        <div class="space-y-4 text-center my-auto">
+            <div class="w-14 h-14 mx-auto bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                <i class="fa-solid fa-user-plus text-xl"></i>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Buat Akun Baru</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Isi data di bawah untuk mulai memakai aycinLearn</p>
+            </div>
+
+            <div class="space-y-3 pt-1 text-left">
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Daftar Sebagai</label>
+                    <select id="reg-role" class="w-full mt-1 px-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-semibold focus:outline-none focus:border-indigo-600">
+                        <option value="mahasiswa">Mahasiswa</option>
+                        <option value="dosen">Dosen</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Nama</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-regular fa-user"></i>
+              </span>
+                        <input type="text" id="reg-name" placeholder="Masukkan nama lengkap" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Email</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-regular fa-envelope"></i>
+              </span>
+                        <input type="email" id="reg-email" placeholder="contoh@unesa.ac.id" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Kata Sandi</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+                        <input type="password" id="reg-pass" placeholder="Buat kata sandi" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                        <button type="button" onclick="togglePasswordVisibility('reg-pass', 'icon-eye-reg1')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
+                            <i id="icon-eye-reg1" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Ulangi Kata Sandi</label>
+                    <div class="relative mt-1">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+                        <input type="password" id="reg-pass-confirm" placeholder="Ulangi kata sandi" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                        <button type="button" onclick="togglePasswordVisibility('reg-pass-confirm', 'icon-eye-reg2')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
+                            <i id="icon-eye-reg2" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button type="button" onclick="handleRegister()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
+                        <span>Daftar</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="pt-2 text-center">
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Sudah punya akun?
+                        <button type="button" onclick="backToLoginFromRegister()" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Masuk</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Header -->
+    <div class="bg-white dark:bg-slate-900 px-5 py-3 shadow-sm flex items-center justify-between z-30 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+            </div>
+            <div>
+                <div class="flex items-center space-x-1.5">
+                    <h1 class="text-base font-extrabold text-slate-800 dark:text-white tracking-tight leading-none">aycin<span class="text-indigo-600">Learn</span></h1>
+                    <span id="header-role-pill" class="px-1.5 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded text-[9px] font-extrabold uppercase">MHS</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-1.5">
+            <button onclick="openManualBookModal()" title="Manual Book" class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center transition hover:bg-amber-100">
+                <i class="fa-solid fa-book"></i>
+            </button>
+            <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 flex items-center justify-center transition">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+            <button onclick="openNotifModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center relative hover:bg-slate-200 transition">
+                <i class="fa-regular fa-bell"></i>
+                <span id="notif-badge-dot" class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div id="main-content" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-5 pb-24">
+
+        <!-- SCREEN 1: MAIN DASHBOARD (BERANDA MAHASISWA & DOSEN) -->
+        <div id="screen-home" class="space-y-5">
+
+            <!-- HERO CARD MAHASISWA -->
+            <div id="hero-mahasiswa" class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 rounded-2xl p-5 text-white shadow-xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span id="greeting-badge" class="px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[11px] font-medium">Selamat Siang ☀️</span>
+                        <h2 id="home-student-name" class="text-lg font-bold mt-2 leading-snug uppercase">CINTA MAULID CANDRA DININGRAT</h2>
+                        <p class="text-xs text-indigo-100/90 font-light mt-0.5">Mahasiswa PTI Sem 3 • Kelas 2025E</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center font-black text-xl border-2 border-white/40 text-white shadow-lg overflow-hidden flex-shrink-0">
+                        <span id="home-avatar-fallback">C</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Total SKS</p>
+                        <p class="text-xs font-bold text-white">24 SKS</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Mata Kuliah</p>
+                        <p class="text-xs font-bold text-white">10 Matkul</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Semester</p>
+                        <p class="text-[11px] font-bold text-emerald-300">2026/2027</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO CARD DOSEN -->
+            <div id="hero-dosen" class="hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 text-white shadow-xl relative overflow-hidden border border-indigo-500/30">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-[10px] font-bold uppercase">Panel Dosen Pengampu</span>
+                        <h2 id="home-dosen-name" class="text-base font-bold mt-2 leading-snug">Muhammad Hakiki, S.Pd., M.Pd.</h2>
+                        <p class="text-xs text-indigo-200/80 font-light mt-0.5">NIP: 199008172019031012 • S1 PTI</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center font-black text-lg border-2 border-emerald-400/50 text-white shadow-lg flex-shrink-0">
+                        <span>MH</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Kelas Ampu</p>
+                        <p class="text-xs font-bold text-white">5 Kelas</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Total Mhs</p>
+                        <p class="text-xs font-bold text-white">195 Mhs</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-indigo-200 uppercase font-semibold">Pertemuan</p>
+                        <p class="text-[11px] font-bold text-amber-300">Ke-9 Aktif</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK MENU ICONS MAHASISWA -->
+            <div id="quick-menu-mahasiswa">
+                <div class="grid grid-cols-4 gap-2.5">
+                    <button onclick="switchTab('jadwal')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 flex items-center justify-center mb-1"><i class="fa-regular fa-calendar-check"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Jadwal</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center mb-1"><i class="fa-solid fa-clipboard-question"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Pre/Posttest</span>
+                    </button>
+                    <button onclick="switchTab('materi')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 flex items-center justify-center mb-1"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Materi</span>
+                    </button>
+                    <button onclick="switchTab('diskusi')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center mb-1"><i class="fa-solid fa-comments"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Diskusi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- QUICK MENU ICONS DOSEN -->
+            <div id="quick-menu-dosen" class="hidden">
+                <div class="grid grid-cols-4 gap-2.5">
+                    <button onclick="switchTab('jadwal')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 flex items-center justify-center mb-1"><i class="fa-solid fa-chalkboard"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Jadwal Ajar</span>
+                    </button>
+                    <button onclick="switchTab('materi')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 flex items-center justify-center mb-1"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Upload Materi</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center mb-1"><i class="fa-solid fa-file-circle-plus"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Buat Soal</span>
+                    </button>
+                    <button onclick="openDaftarHadirDosenModal('Pengembangan Bahan Ajar')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center mb-1"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Presensi Mhs</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- JADWAL HARI INI (HANYA HARI AKTIF HARI INI - BERSIH TANPA TOMBOL FILTER HARI) -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <h3 class="text-sm font-extrabold text-slate-800 dark:text-white tracking-tight">Jadwal Hari Ini</h3>
+                        <span id="home-today-day-pill" class="px-2.5 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-full text-[11px] font-bold">Selasa</span>
+                    </div>
+                    <button onclick="switchTab('jadwal')" class="text-xs font-semibold text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Semua</button>
+                </div>
+
+                <!-- Daftar Kartu Mata Kuliah Hari Ini Saja -->
+                <div id="home-today-courses-list" class="space-y-3"></div>
+            </div>
+
+        </div>
+
+        <!-- SCREEN 2: JADWAL LENGKAP (SENIN - JUMAT) -->
+        <div id="screen-jadwal" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 id="jadwal-page-title" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Jadwal Kuliah Mahasiswa</h3>
+                <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-full">Senin - Jumat</span>
+            </div>
+
+            <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
+                <button onclick="filterJadwalHari('senin')" id="btn-hari-senin" class="hari-filter-btn px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white flex-shrink-0 transition">Senin</button>
+                <button onclick="filterJadwalHari('selasa')" id="btn-hari-selasa" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Selasa</button>
+                <button onclick="filterJadwalHari('rabu')" id="btn-hari-rabu" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Rabu</button>
+                <button onclick="filterJadwalHari('kamis')" id="btn-hari-kamis" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Kamis</button>
+                <button onclick="filterJadwalHari('jumat')" id="btn-hari-jumat" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Jumat</button>
+            </div>
+
+            <div id="jadwal-list-container" class="space-y-3"></div>
+        </div>
+
+        <!-- SCREEN 3: PRETEST & POSTTEST -->
+        <div id="screen-kuis" class="hidden space-y-4">
+
+            <div id="kuis-mahasiswa-view" class="space-y-4">
+                <div class="bg-indigo-50 dark:bg-indigo-950/60 rounded-2xl p-3.5 border border-indigo-100 dark:border-indigo-900/50 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Mata Kuliah Aktif</span>
+                            <h3 id="quiz-course-title" class="text-xs font-bold text-slate-800 dark:text-slate-100">Pengembangan Bahan Ajar (Pertemuan 9)</h3>
+                            <p id="quiz-dosen-info" class="text-[10px] text-slate-500 dark:text-slate-400">Dosen: Muhammad Hakiki, S.Pd., M.Pd.</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 p-1 bg-white dark:bg-slate-900 rounded-xl border border-indigo-100 dark:border-slate-800">
+                        <button onclick="switchTestType('pretest')" id="btn-type-pretest" class="py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition">
+                            Pretest (Sebelum Materi)
+                        </button>
+                        <button onclick="switchTestType('posttest')" id="btn-type-posttest" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">
+                            Posttest (Sesudah Materi)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-active-card" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span id="quiz-num" class="text-xs font-bold text-indigo-600">Soal 1 dari 5</span>
+                        <span id="quiz-type-badge" class="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-700 font-bold rounded uppercase">PRETEST • P9</span>
+                    </div>
+
+                    <p id="quiz-q" class="text-xs font-bold text-slate-800 dark:text-slate-100 min-h-[40px]">Memuat pertanyaan...</p>
+
+                    <div id="quiz-opts" class="space-y-2"></div>
+
+                    <div class="flex justify-between pt-2">
+                        <button onclick="prevQ()" id="btn-quiz-prev" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold">Kembali</button>
+                        <button onclick="nextQ()" id="btn-quiz-next" class="px-4 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-bold">Selanjutnya</button>
+                    </div>
+                </div>
+
+                <div id="quiz-result-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 shadow-xl text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-tr from-indigo-500 to-blue-600 rounded-full flex items-center justify-center text-white text-3xl shadow-lg">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <div>
+                        <span id="quiz-finish-badge" class="px-3 py-1 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-[10px] rounded-full uppercase">Pretest Selesai!</span>
+                        <h3 class="text-lg font-black text-slate-800 dark:text-white mt-2">Hasil Evaluasi Anda</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Pengembangan Bahan Ajar • Pertemuan 9</p>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 space-y-1">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Nilai Akhir</p>
+                        <div id="quiz-score-display" class="text-4xl font-black text-indigo-600 dark:text-indigo-400">100</div>
+                        <p id="quiz-score-detail" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Jawaban Benar: 5 / 5 Soal</p>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="switchTab('home')" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shadow-md shadow-indigo-600/20">
+                            <i class="fa-solid fa-house mr-1"></i> Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kuis-dosen-view" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold text-emerald-600 uppercase">Bank Soal Dosen</span>
+                            <h3 class="text-xs font-bold text-slate-800 dark:text-white">Pengembangan Bahan Ajar • Pertemuan 9</h3>
+                        </div>
+                        <button onclick="openRekapNilaiModal()" class="px-2.5 py-1.5 bg-emerald-600 text-white rounded-xl text-[10px] font-bold shadow">
+                            <i class="fa-solid fa-chart-simple mr-1"></i> Rekap Nilai
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">Tambah Pertanyaan Baru</label>
+                        <select id="dosen-soal-type" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+                            <option value="pretest">Kategori: Pretest (Sebelum Materi)</option>
+                            <option value="posttest">Kategori: Posttest (Sesudah Materi)</option>
+                        </select>
+                        <input type="text" id="dosen-soal-text" placeholder="Tulis pertanyaan soal di sini..." class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="dosen-opt-a" placeholder="Opsi A (Kunci Benar)" class="px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-lg text-[11px] text-slate-800 dark:text-white">
+                            <input type="text" id="dosen-opt-b" placeholder="Opsi B" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg text-[11px] text-slate-800 dark:text-white">
+                            <input type="text" id="dosen-opt-c" placeholder="Opsi C" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg text-[11px] text-slate-800 dark:text-white">
+                            <input type="text" id="dosen-opt-d" placeholder="Opsi D" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg text-[11px] text-slate-800 dark:text-white">
+                        </div>
+                        <button onclick="addDosenSoal()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Simpan Soal ke Bank Tes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-[11px] font-extrabold text-slate-500 uppercase px-1">Daftar Soal Aktif (Pretest & Posttest)</h4>
+                    <div id="dosen-soal-list-container" class="space-y-2"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SCREEN 4: MATERI PER MATA KULIAH & PERTEMUAN -->
+        <div id="screen-materi" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2.5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <label id="materi-filter-label" class="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">Pilih Mata Kuliah & Pertemuan</label>
+                    <button id="btn-dosen-add-materi-inline" onclick="openAddMateriModal()" class="hidden px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-bold shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Upload Materi
+                    </button>
+                </div>
+
+                <select id="select-materi-matkul" onchange="renderMateriList()" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:border-indigo-600"></select>
+
+                <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1" id="pertemuan-pills-container"></div>
+            </div>
+
+            <div class="flex items-center justify-between px-1">
+                <div>
+                    <h3 id="materi-session-heading" class="text-xs font-extrabold text-slate-800 dark:text-white">Materi Pertemuan 9</h3>
+                    <p id="materi-session-sub" class="text-[10px] text-slate-500">Topik Pertemuan</p>
+                </div>
+                <span id="materi-count-badge" class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-full text-[10px] font-bold">2 Materi</span>
+            </div>
+
+            <div id="materi-items-container" class="space-y-3"></div>
+        </div>
+
+        <!-- SCREEN 5: TUGAS -->
+        <div id="screen-tugas" class="hidden space-y-3">
+            <div id="tugas-mahasiswa-view" class="space-y-3">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Daftar Tugas Kuliah</h3>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-bold px-2 py-0.5 bg-rose-100 text-rose-600 rounded">Deadline: Besok 23.59</span>
+                        <span class="text-xs font-extrabold text-slate-400">Pengembangan Bahan Ajar</span>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-100 text-xs">Tugas 3: Video Pembelajaran Mikro & LKPD Digital</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Unggah rancangan storyboard beserta draf e-modul interaktif berbasis model ADDIE.</p>
+                    </div>
+
+                    <input type="file" id="real-file-input" class="hidden" onchange="handleFileSelected(this)">
+
+                    <div id="drop-zone" class="p-4 border-2 border-dashed border-indigo-200 dark:border-indigo-900/50 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 text-center space-y-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-indigo-600 text-2xl"></i>
+                        <p id="file-status-text" class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Unggah Laporan PDF / Foto / ZIP Project</p>
+                        <p id="file-source-badge" class="text-[9px] text-slate-400">Pilih berkas dari Google Drive, Google Foto, atau Perangkat</p>
+                        <button onclick="openUploadSourceModal()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold shadow hover:bg-indigo-700 transition inline-flex items-center space-x-1.5">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Pilih File</span>
+                        </button>
+                    </div>
+
+                    <button id="btn-submit-tugas" onclick="submitTugasFinal()" class="hidden w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Kirim Tugas Sekarang</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="tugas-dosen-view" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tugas Masuk Mahasiswa</h3>
+                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full">Pengembangan Bahan Ajar</span>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-800 dark:text-white">Tugas 3: Video Pembelajaran Mikro & LKPD</h4>
+                            <p class="text-[10px] text-slate-400">36 dari 39 Mahasiswa telah mengumpulkan</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white">Cinta Maulid C. D. (25050974180)</p>
+                                <p class="text-[10px] text-indigo-600 font-medium"><i class="fa-solid fa-file-pdf mr-1"></i> E_Modul_ADDIE_Cinta.pdf</p>
+                            </div>
+                            <button onclick="showAppToast('Nilai 95 tersimpan untuk Cinta Maulid C. D.')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-bold">Nilai: 95</button>
+                        </div>
+
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white">Ahmad Fauzan (25050974181)</p>
+                                <p class="text-[10px] text-indigo-600 font-medium"><i class="fa-solid fa-file-zipper mr-1"></i> LKPD_Interaktif_Fauzan.zip</p>
+                            </div>
+                            <button onclick="showAppToast('Nilai 88 tersimpan untuk Ahmad Fauzan')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-bold">Nilai: 88</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: RUANG DISKUSI -->
+        <div id="screen-diskusi" class="hidden flex flex-col h-full space-y-3">
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold text-slate-800 dark:text-white uppercase"><i class="fa-solid fa-comments text-emerald-500 mr-1.5"></i> Ruang Diskusi Kelas</h3>
+                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full">39 Online</span>
+                </div>
+                <select id="diskusi-matkul-select" onchange="renderDiskusiMessages()" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none"></select>
+            </div>
+
+            <div id="diskusi-chat-list" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
+
+            <div class="bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center space-x-2 shadow-sm">
+                <input type="text" id="diskusi-input" placeholder="Tulis pertanyaan atau tanggapan diskusi..." class="flex-1 bg-transparent text-xs text-slate-800 dark:text-white px-2 py-1.5 focus:outline-none" onkeypress="if(event.key==='Enter') sendDiskusiMessage()">
+                <button onclick="sendDiskusiMessage()" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow transition flex-shrink-0">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 7: PROFIL MAHASISWA / DOSEN -->
+        <div id="screen-profil" class="hidden space-y-4">
+            <div class="relative bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20">
+                <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-amber-400 text-xl"></i>
+                        <span id="card-id-label" class="text-xs font-black tracking-widest text-indigo-200">KARTU TANDA MAHASISWA</span>
+                    </div>
+                    <div class="flex space-x-1.5">
+                        <span id="card-badge-1" class="text-[10px] font-bold px-2 py-0.5 bg-amber-400 text-slate-900 rounded-md shadow">IPK 3.92</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 bg-emerald-500 text-white rounded-md shadow">STATUS A</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center font-black text-2xl border-2 border-white/50 text-white shadow-md overflow-hidden flex-shrink-0">
+                        <span id="card-avatar-fallback">C</span>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <h3 id="card-student-name" class="font-extrabold text-xs text-white uppercase truncate">CINTA MAULID CANDRA DININGRAT</h3>
+                        <p id="card-id-number" class="text-xs text-indigo-200 font-semibold mt-0.5">NIM: 25050974180</p>
+                        <p id="card-role-sub" class="text-[11px] text-slate-300 font-medium">Mahasiswa • S1 PTI • 2025E</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-2 border-t border-white/15 text-[10px] text-indigo-100/80">
+                    <p class="italic">Keterangan: Status Akademik A: Aktif, C: Cuti, N: Nonaktif</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 text-xs space-y-3 shadow-sm">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <h4 class="font-extrabold text-slate-800 dark:text-slate-100 uppercase tracking-wider text-[11px] flex items-center">
+                        <i class="fa-solid fa-user-graduate text-indigo-600 mr-2"></i> DATA AKADEMIK
+                    </h4>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex justify-between items-center py-0.5">
+                        <span id="profil-id-label" class="text-slate-500 font-medium">NIM</span>
+                        <span id="profil-id-val" class="font-bold text-slate-800 dark:text-slate-200">25050974180</span>
+                    </div>
+                    <div class="flex justify-between items-center py-0.5">
+                        <span class="text-slate-500 font-medium">Program Studi</span>
+                        <span class="font-bold text-slate-800 dark:text-slate-200 text-right">S1 Pendidikan Teknologi Informasi</span>
+                    </div>
+                    <div class="flex justify-between items-center py-0.5">
+                        <span class="text-slate-500 font-medium">Peran Pengguna</span>
+                        <span id="profil-role-val" class="font-bold text-indigo-600 dark:text-indigo-400">Mahasiswa</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 text-xs space-y-3 shadow-sm">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <h4 class="font-extrabold text-slate-800 dark:text-slate-100 uppercase tracking-wider text-[11px] flex items-center">
+                        <i class="fa-solid fa-envelope text-indigo-600 mr-2"></i> KONTAK & BANTUAN
+                    </h4>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex justify-between items-center py-0.5">
+                        <span class="text-slate-500 font-medium">Email</span>
+                        <span id="profil-email-text" class="font-bold text-indigo-600 truncate ml-2">25050974180@mhs.unesa.ac.id</span>
+                    </div>
+                    <button onclick="openManualBookModal()" class="w-full py-2.5 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50 font-bold text-xs rounded-xl flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-book"></i>
+                        <span id="profil-manual-btn-text">Buka Manual Book Mahasiswa</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 text-xs space-y-3 shadow-sm">
+                <button onclick="handleLogout()" class="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs rounded-xl transition shadow-md flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 py-2 px-2 flex justify-around items-center z-30">
+        <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center text-indigo-600 dark:text-indigo-400">
+            <i class="fa-solid fa-house text-base"></i>
+            <span class="text-[9px] font-bold mt-0.5">Beranda</span>
+        </button>
+        <button onclick="switchTab('jadwal')" id="nav-jadwal" class="flex flex-col items-center text-slate-400">
+            <i class="fa-regular fa-calendar text-base"></i>
+            <span id="nav-jadwal-label" class="text-[9px] font-medium mt-0.5">Jadwal</span>
+        </button>
+        <button onclick="switchTab('materi')" id="nav-materi" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-book-open text-base"></i>
+            <span id="nav-materi-label" class="text-[9px] font-medium mt-0.5">Materi</span>
+        </button>
+        <button onclick="switchTab('diskusi')" id="nav-diskusi" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-comments text-base"></i>
+            <span class="text-[9px] font-medium mt-0.5">Diskusi</span>
+        </button>
+        <button onclick="switchTab('tugas')" id="nav-tugas" class="flex flex-col items-center text-slate-400">
+            <i id="nav-tugas-icon" class="fa-solid fa-list-check text-base"></i>
+            <span id="nav-tugas-label" class="text-[9px] font-medium mt-0.5">Tugas</span>
+        </button>
+        <button onclick="switchTab('profil')" id="nav-profil" class="flex flex-col items-center text-slate-400">
+            <i class="fa-regular fa-user text-base"></i>
+            <span class="text-[9px] font-medium mt-0.5">Profil</span>
+        </button>
+    </div>
+
+    <!-- MODAL DOSEN: TAMPILKAN QR PRESENSI KELAS -->
+    <div id="dosen-qr-gen-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs text-center space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-[10px] font-extrabold uppercase">QR Code Presensi Kelas</span>
+            <h3 class="font-bold text-slate-800 dark:text-white text-xs" id="dosen-qr-title">Pengembangan Bahan Ajar • Pertemuan 9</h3>
+
+            <div class="w-48 h-48 bg-white p-3 rounded-2xl mx-auto flex items-center justify-center border-4 border-emerald-500 shadow-lg">
+                <i class="fa-solid fa-qrcode text-[130px] text-slate-900"></i>
+            </div>
+
+            <p class="text-[10px] text-slate-500">Tampilkan kode QR ini di layar proyektor agar mahasiswa dapat memindai presensi kehadiran.</p>
+            <div class="flex gap-2">
+                <button onclick="closeDosenQRGeneratorModal(); openDaftarHadirDosenModal('Pengembangan Bahan Ajar');" class="flex-1 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl">Lihat Kehadiran</button>
+                <button onclick="closeDosenQRGeneratorModal()" class="flex-1 py-2 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DOSEN: DAFTAR HADIR MAHASISWA -->
+    <div id="daftar-hadir-dosen-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <div>
+                    <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase" id="daftar-hadir-title">Daftar Hadir Mahasiswa</h3>
+                    <p class="text-[10px] text-emerald-600 font-bold">Pertemuan 9 • Hadir: 38 / 39 Mhs</p>
+                </div>
+                <button onclick="closeDaftarHadirDosenModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="daftar-hadir-list" class="space-y-2 text-xs max-h-64 overflow-y-auto custom-scrollbar pr-1"></div>
+
+            <button onclick="closeDaftarHadirDosenModal(); showAppToast('Rekap presensi pertemuan 9 telah disimpan!');" class="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl">Simpan Presensi Kelas</button>
+        </div>
+    </div>
+
+    <!-- MODAL SUMBER UPLOAD TUGAS -->
+    <div id="upload-source-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase">Pilih Sumber Berkas Tugas</h3>
+                <button onclick="closeUploadSourceModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <button onclick="openCloudPicker('drive')" class="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 transition text-left">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-base">
+                        <i class="fa-brands fa-google-drive"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">Google Drive</p>
+                        <p class="text-[10px] text-slate-500">Pilih dokumen PDF / ZIP dari Drive Anda</p>
+                    </div>
+                </button>
+
+                <button onclick="openCloudPicker('photos')" class="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/50 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 transition text-left">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">Google Foto</p>
+                        <p class="text-[10px] text-slate-500">Pilih screenshot hasil praktikum dari Galeri</p>
+                    </div>
+                </button>
+
+                <button onclick="closeUploadSourceModal(); triggerFileExplorer();" class="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 transition text-left">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">File Perangkat / HP</p>
+                        <p class="text-[10px] text-slate-500">Buka penyimpanan internal ponsel</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SIMULASI PICKER GOOGLE DRIVE / GOOGLE FOTO -->
+    <div id="cloud-picker-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 id="cloud-picker-title" class="font-bold text-slate-800 dark:text-white text-xs uppercase">Google Drive Saya</h3>
+                <button onclick="closeCloudPicker()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cloud-picker-list" class="space-y-2 text-xs max-h-60 overflow-y-auto custom-scrollbar"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: GOOGLE ACCOUNT PICKER -->
+    <div id="google-picker-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-4 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="text-center">
+                <i class="fa-brands fa-google text-2xl text-rose-500 mb-1"></i>
+                <h3 class="font-bold text-slate-800 dark:text-white text-sm">Pilih Akun Google</h3>
+                <p class="text-[11px] text-slate-400">Pilih akun Anda untuk melanjutkan ke aycinLearn</p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <button onclick="selectGoogleAccount('25050974180@mhs.unesa.ac.id', 'mahasiswa')" class="w-full p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center space-x-3 transition">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">C</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">Cinta Diningrat (Mahasiswa)</p>
+                        <p class="text-[10px] text-slate-500 truncate">25050974180@mhs.unesa.ac.id</p>
+                    </div>
+                </button>
+
+                <button onclick="selectGoogleAccount('muhammadhakiki@unesa.ac.id', 'dosen')" class="w-full p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center space-x-3 transition">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">MH</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">Muhammad Hakiki, M.Pd. (Dosen)</p>
+                        <p class="text-[10px] text-slate-500 truncate">muhammadhakiki@unesa.ac.id</p>
+                    </div>
+                </button>
+            </div>
+
+            <button onclick="closeGooglePickerModal()" class="w-full py-2 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl">Batal</button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: LIVE ZOOM MEETING SIMULATOR -->
+    <div id="zoom-modal" class="fixed inset-0 bg-slate-950 z-50 hidden flex flex-col justify-between p-4">
+        <div class="flex justify-between items-center text-white pt-2 px-1">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping"></span>
+                <span class="text-xs font-bold text-rose-400">REC • Live Hybrid Class</span>
+            </div>
+            <div class="text-center">
+                <p id="zoom-modal-course" class="text-xs font-bold">Pengembangan Bahan Ajar</p>
+                <p class="text-[9px] text-slate-400">Meeting ID: 849 2039 1102</p>
+            </div>
+            <button onclick="closeZoomModal()" class="px-2.5 py-1 bg-rose-600 text-white font-bold text-xs rounded-lg hover:bg-rose-700">Leave</button>
+        </div>
+
+        <div class="flex-1 my-3 bg-slate-900 rounded-2xl overflow-hidden relative border border-slate-800 flex flex-col justify-center items-center">
+            <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white p-4 text-center">
+                <div id="zoom-dosen-avatar" class="w-20 h-20 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-2xl mb-2 shadow-xl border-2 border-emerald-400">
+                    MH
+                </div>
+                <p id="zoom-dosen-name" class="font-bold text-sm">Muhammad Hakiki, S.Pd., M.Pd.</p>
+                <p class="text-xs text-indigo-300">Dosen Pengampu Mata Kuliah</p>
+                <span class="text-[10px] px-2.5 py-0.5 bg-blue-500/30 text-blue-300 rounded-full mt-2 flex items-center">
+            <i class="fa-solid fa-microphone text-[9px] mr-1.5 animate-pulse"></i> Speaking: Sesi Perkuliahan Pertemuan 9
+          </span>
+            </div>
+
+            <div class="absolute bottom-3 right-3 w-24 h-32 bg-slate-800 border-2 border-slate-700 rounded-xl overflow-hidden shadow-2xl flex flex-col items-center justify-center">
+                <div class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold mb-1">C</div>
+                <span class="text-[9px] font-semibold text-slate-300">Anda</span>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex justify-around text-white text-center">
+            <button onclick="toggleZoomAudio()" id="zoom-mic-btn" class="flex flex-col items-center text-slate-300 hover:text-white">
+                <i id="zoom-mic-icon" class="fa-solid fa-microphone text-sm mb-1"></i>
+                <span id="zoom-mic-text" class="text-[9px]">Mute</span>
+            </button>
+            <button onclick="toggleZoomVideo()" id="zoom-cam-btn" class="flex flex-col items-center text-slate-300 hover:text-white">
+                <i id="zoom-cam-icon" class="fa-solid fa-video text-sm mb-1"></i>
+                <span id="zoom-cam-text" class="text-[9px]">Stop Video</span>
+            </button>
+            <button onclick="showAppToast('Daftar Peserta: 38 Mahasiswa PTI Sem 3 Aktif dalam Zoom Meeting.')" class="flex flex-col items-center text-slate-300 hover:text-white">
+                <i class="fa-solid fa-users text-sm mb-1"></i>
+                <span class="text-[9px]">Peserta (38)</span>
+            </button>
+            <button onclick="closeZoomModal(); switchTab('diskusi');" class="flex flex-col items-center text-slate-300 hover:text-white">
+                <i class="fa-solid fa-message text-sm mb-1"></i>
+                <span class="text-[9px]">Diskusi</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PUSAT NOTIFIKASI AKADEMIK -->
+    <div id="notif-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-regular fa-bell text-indigo-600 mr-1.5"></i> Notifikasi Akademik</h3>
+                <button onclick="closeNotifModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="notif-list-body" class="space-y-2 text-xs max-h-64 overflow-y-auto custom-scrollbar"></div>
+
+            <button onclick="closeNotifModal()" class="w-full py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl">Tutup Notifikasi</button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: PRATINJAU MATERI -->
+    <div id="preview-materi-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 w-full max-w-sm space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl flex flex-col max-h-[560px]">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2 flex-shrink-0">
+                <span id="preview-materi-title" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate pr-2">Pratinjau Materi</span>
+                <button onclick="closePreviewMateriModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
+            </div>
+
+            <div id="preview-materi-body" class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-2xl p-3 overflow-y-auto custom-scrollbar text-xs text-slate-700 dark:text-slate-300 space-y-3"></div>
+
+            <button id="preview-materi-download-btn" class="w-full py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl flex-shrink-0 flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-download"></i>
+                <span>Download Materi Ini</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 5: MANUAL BOOK -->
+    <div id="manual-book-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 w-full max-w-sm space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl flex flex-col h-[580px]">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2.5 flex-shrink-0">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-book text-amber-500 text-base"></i>
+                    <span id="manual-modal-header" class="text-xs font-extrabold text-slate-800 dark:text-white uppercase">Manual Book Mahasiswa</span>
+                </div>
+                <button onclick="closeManualBookModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
+            </div>
+
+            <div id="manual-modal-content" class="flex-1 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 overflow-y-auto custom-scrollbar text-xs text-slate-700 dark:text-slate-300 space-y-3.5 leading-relaxed"></div>
+
+            <button onclick="downloadManualBookFile()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl flex-shrink-0 flex items-center justify-center space-x-1.5 shadow">
+                <i class="fa-solid fa-download"></i>
+                <span>Download Manual Book (.txt)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 6: TAMBAH / UPLOAD MATERI (KHUSUS DOSEN) -->
+    <div id="add-materi-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase"><i class="fa-solid fa-cloud-arrow-up text-emerald-600 mr-1.5"></i> Upload Materi Kuliah</h3>
+                <button onclick="closeAddMateriModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500">Mata Kuliah Ampuan</label>
+                    <select id="new-mat-course" class="w-full mt-1 px-2.5 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold text-slate-800 dark:text-white">
+                        <option value="Pengembangan Bahan Ajar">Pengembangan Bahan Ajar</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500">Pertemuan</label>
+                        <select id="new-mat-pertemuan" class="w-full mt-1 px-2.5 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold text-slate-800 dark:text-white">
+                            <option value="1">Pertemuan 1</option>
+                            <option value="2">Pertemuan 2</option>
+                            <option value="3">Pertemuan 3</option>
+                            <option value="4">Pertemuan 4</option>
+                            <option value="5">Pertemuan 5</option>
+                            <option value="6">Pertemuan 6</option>
+                            <option value="7">Pertemuan 7</option>
+                            <option value="8">Pertemuan 8</option>
+                            <option value="9" selected>Pertemuan 9</option>
+                            <option value="10">Pertemuan 10</option>
+                            <option value="11">Pertemuan 11</option>
+                            <option value="12">Pertemuan 12</option>
+                            <option value="13">Pertemuan 13</option>
+                            <option value="14">Pertemuan 14</option>
+                            <option value="15">Pertemuan 15</option>
+                            <option value="16">Pertemuan 16</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500">Jenis Materi</label>
+                        <select id="new-mat-type" class="w-full mt-1 px-2.5 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold text-slate-800 dark:text-white">
+                            <option value="pdf">Dokumen PDF</option>
+                            <option value="video">Video MP4</option>
+                            <option value="youtube">Link YouTube</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500">Judul Materi</label>
+                    <input type="text" id="new-mat-title" placeholder="Contoh: Modul E-Modul Interaktif" class="w-full mt-1 px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500">Link / Nama File</label>
+                    <input type="text" id="new-mat-url" placeholder="https://youtu.be/... atau Modul.pdf" class="w-full mt-1 px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                </div>
+            </div>
+
+            <button onclick="saveNewMateriDosen()" class="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl hover:bg-emerald-700 transition">Simpan & Publikasikan</button>
+        </div>
+    </div>
+
+    <!-- MODAL 7: REKAP NILAI PRETEST & POSTTEST (KHUSUS DOSEN) -->
+    <div id="rekap-nilai-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase"><i class="fa-solid fa-chart-column text-emerald-600 mr-1.5"></i> Rekap Nilai Pre/Posttest</h3>
+                <button onclick="closeRekapNilaiModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-2 text-xs max-h-60 overflow-y-auto custom-scrollbar">
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">Cinta Maulid C. D.</p>
+                        <p class="text-[10px] text-slate-400">NIM: 25050974180</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] font-bold text-amber-600">Pretest: 80</span>
+                        <span class="block text-[10px] font-bold text-emerald-600">Posttest: 100</span>
+                    </div>
+                </div>
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">Ahmad Fauzan</p>
+                        <p class="text-[10px] text-slate-400">NIM: 25050974181</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] font-bold text-amber-600">Pretest: 60</span>
+                        <span class="block text-[10px] font-bold text-emerald-600">Posttest: 90</span>
+                    </div>
+                </div>
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">Nadia Putri</p>
+                        <p class="text-[10px] text-slate-400">NIM: 25050974182</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] font-bold text-amber-600">Pretest: 80</span>
+                        <span class="block text-[10px] font-bold text-emerald-600">Posttest: 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeRekapNilaiModal()" class="w-full py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL REAL CAMERA QR PRESENSI (MAHASISWA) -->
+    <div id="qr-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs text-center space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase" id="qr-title">Scan QR Presensi Pertemuan</h3>
+
+            <div class="w-56 h-56 bg-slate-950 rounded-2xl mx-auto flex items-center justify-center border-2 border-indigo-500 relative overflow-hidden shadow-inner">
+                <video id="qr-video-feed" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                <div id="camera-placeholder" class="hidden absolute inset-0 bg-slate-950 text-slate-300 text-center p-4 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-camera text-3xl mb-2 text-indigo-400 animate-pulse"></i>
+                    <p class="text-[10px]">Menyalakan Kamera...</p>
+                </div>
+                <div class="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-bounce top-1/3 shadow-[0_0_8px_#34d399]"></div>
+                <div class="absolute inset-4 border-2 border-dashed border-white/50 rounded-xl pointer-events-none"></div>
+            </div>
+
+            <p id="qr-camera-status" class="text-[10px] text-slate-500">Arahkan kamera ke QR Code Dosen untuk presensi otomatis.</p>
+            <div class="flex gap-2">
+                <button onclick="simulateScanSuccess()" class="flex-1 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl hover:bg-emerald-700 transition">Konfirmasi Scan</button>
+                <button onclick="closeQRModal()" class="flex-1 py-2 bg-rose-600 text-white font-bold text-xs rounded-xl hover:bg-rose-700 transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RIWAYAT KEHADIRAN MAHASISWA (P1 - P16) -->
+    <div id="history-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <h3 class="font-bold text-slate-800 dark:text-white text-sm text-center" id="history-title">Riwayat Presensi (P1-P16)</h3>
+            <div class="max-h-60 overflow-y-auto space-y-1.5 text-xs custom-scrollbar pr-1" id="history-list"></div>
+            <button onclick="closeHistoryModal()" class="w-full py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <!-- TOAST ALERT NOTIFICATION -->
+    <div id="app-toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2 rounded-xl text-[11px] font-semibold shadow-2xl z-50 hidden border border-slate-700 transition-all text-center max-w-[90%]">
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+</div>
+
+<script>
+    let currentUserRole = 'mahasiswa';
+    let currentUserName = 'CINTA MAULID CANDRA DININGRAT';
+
+    // Deteksi otomatis hari saat ini (Senin - Minggu)
+    function getActualTodayKey() {
+      const keys = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+      return keys[new Date().getDay()];
+    }
+
+    const dayDisplayLabels = {
+      minggu: 'Minggu',
+      senin: 'Senin',
+      selasa: 'Selasa',
+      rabu: 'Rabu',
+      kamis: 'Kamis',
+      jumat: 'Jumat',
+      sabtu: 'Sabtu'
+    };
+
+    const allTenCourses = [
+      "Evaluasi Belajar dan Pembelajaran",
+      "Struktur Data",
+      "Statistika",
+      "Jaringan Komputer",
+      "Grafika Komputer",
+      "Interaksi Manusia dan Komputer",
+      "Pemrograman Visual",
+      "Matematika Diskrit",
+      "Pengembangan Bahan Ajar",
+      "Pemrograman Mobile"
+    ];
+
+    const dosenCourses = [
+      "Pengembangan Bahan Ajar"
+    ];
+
+    function showAppToast(msg) {
+      const toast = document.getElementById('app-toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (toast && toastMsg) {
+        toastMsg.innerText = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input || !icon) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      let greeting = "Selamat Pagi 🌅";
+      if (hour >= 11 && hour < 15) greeting = "Selamat Siang ☀️";
+      else if (hour >= 15 && hour < 18) greeting = "Selamat Sore 🌇";
+      else if (hour >= 18 || hour < 4) greeting = "Selamat Malam 🌙";
+      const badge = document.getElementById('greeting-badge');
+      if (badge) badge.innerText = greeting;
+    }
+    updateGreeting();
+
+    // Hitung status waktu otomatis berdasarkan jam sekarang (Selesai / Berlangsung / Akan Datang)
+    function getCourseTimeStatus(jamRange) {
+      const parts = jamRange.split('-').map(s => s.trim());
+      if (parts.length !== 2) return { label: 'Terjadwal', type: 'upcoming' };
+      const [startH, startM] = parts[0].split('.').map(Number);
+      const [endH, endM] = parts[1].split('.').map(Number);
+
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const startMins = startH * 60 + startM;
+      const endMins = endH * 60 + endM;
+
+      if (nowMins > endMins) {
+        return { label: 'Selesai', type: 'done' };
+      } else if (nowMins >= startMins && nowMins <= endMins) {
+        return { label: 'Berlangsung', type: 'ongoing' };
+      } else {
+        return { label: 'Akan Datang', type: 'upcoming' };
+      }
+    }
+
+    // ========================================================
+    // RENDER JADWAL HARI INI SAJA DI BERANDA (SESUAI REFERENSI)
+    // ========================================================
+    function renderHomeTodayCourses() {
+      const todayKey = getActualTodayKey();
+      const dayPill = document.getElementById('home-today-day-pill');
+      const container = document.getElementById('home-today-courses-list');
+
+      if (dayPill) dayPill.innerText = dayDisplayLabels[todayKey] || 'Hari Ini';
+      if (!container) return;
+
+      const sourceData = currentUserRole === 'dosen' ? scheduleDataDosen : scheduleDataMahasiswa;
+      const list = sourceData[todayKey] || [];
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 text-center space-y-1.5 shadow-sm">
+            <i class="fa-regular fa-calendar-check text-2xl text-indigo-500"></i>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Tidak Ada Jadwal Hari ${dayDisplayLabels[todayKey]}</p>
+            <p class="text-[11px] text-slate-500">Tekan tombol <b>Semua</b> di kanan atas untuk melihat jadwal hari lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((mk) => {
+        const statusInfo = getCourseTimeStatus(mk.jam);
+        const progressPct = mk.progress || 88;
+        const kelasCode = mk.kelas || '2025E';
+
+        let statusBadgeHTML = '';
+        if (statusInfo.type === 'done') {
+          statusBadgeHTML = `<span class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400"><i class="fa-solid fa-circle-check text-slate-400"></i><span>Selesai</span></span>`;
+        } else if (statusInfo.type === 'ongoing') {
+          statusBadgeHTML = `<span class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span><span>Berlangsung</span></span>`;
+        } else {
+          statusBadgeHTML = `<span class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400"><i class="fa-regular fa-clock"></i><span>Akan Datang</span></span>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-3";
+
+        if (currentUserRole === 'dosen') {
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              ${statusBadgeHTML}
+              <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold">${mk.sks}</span>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white text-sm leading-snug">${mk.nama}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center space-x-1.5">
+                <i class="fa-solid fa-users text-[10px]"></i>
+                <span>Peserta: ${mk.mhsCount}</span>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <span class="inline-flex items-center space-x-1"><i class="fa-regular fa-clock text-indigo-500"></i><span>${mk.jam}</span></span>
+              <span class="inline-flex items-center space-x-1"><i class="fa-solid fa-location-dot text-indigo-500"></i><span>${mk.ruang}</span></span>
+              <span class="inline-flex items-center space-x-1"><i class="fa-solid fa-user-group text-indigo-500"></i><span>${kelasCode}</span></span>
+            </div>
+
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Progres Pertemuan</span>
+                <span class="font-bold text-slate-700 dark:text-slate-200">${progressPct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-500 rounded-full" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="openDosenQRGeneratorModal('${mk.nama.replace(/'/g, "\\'")}')" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>QR Presensi</span>
+              </button>
+              <button onclick="openDaftarHadirDosenModal('${mk.nama.replace(/'/g, "\\'")}')" class="py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Riwayat Presensi</span>
+              </button>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              ${statusBadgeHTML}
+              <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold">${mk.sks}</span>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white text-sm leading-snug">${mk.nama}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center space-x-1.5 uppercase font-medium">
+                <i class="fa-regular fa-user text-[10px]"></i>
+                <span>${mk.dosen}</span>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <span class="inline-flex items-center space-x-1"><i class="fa-regular fa-clock text-indigo-500"></i><span>${mk.jam}</span></span>
+              <span class="inline-flex items-center space-x-1"><i class="fa-solid fa-location-dot text-indigo-500"></i><span>${mk.ruang}</span></span>
+              <span class="inline-flex items-center space-x-1"><i class="fa-solid fa-user-group text-indigo-500"></i><span>${kelasCode}</span></span>
+            </div>
+
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Progres Pertemuan</span>
+                <span class="font-bold text-slate-700 dark:text-slate-200">${progressPct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-500 rounded-full" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button onclick="openHistory16Modal('${mk.nama.replace(/'/g, "\\'")}')" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Riwayat Presensi</span>
+              </button>
+              <button onclick="openQRModal('${mk.nama.replace(/'/g, "\\'")}')" title="Scan QR Presensi" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-qrcode"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // ROLE SWITCHER & LOGIN LOGIC
+    function setLoginRole(role) {
+      currentUserRole = role;
+      const btnMhs = document.getElementById('role-btn-mahasiswa');
+      const btnDosen = document.getElementById('role-btn-dosen');
+      const emailInput = document.getElementById('login-email');
+      const emailLabel = document.getElementById('login-email-label');
+      const submitText = document.getElementById('login-submit-text');
+
+      if (role === 'mahasiswa') {
+        btnMhs.className = "py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5";
+        btnDosen.className = "py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5";
+        emailLabel.innerText = "Email Mahasiswa / Google";
+        emailInput.value = "25050974180@mhs.unesa.ac.id";
+        submitText.innerText = "Masuk sebagai Mahasiswa";
+      } else {
+        btnDosen.className = "py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5";
+        btnMhs.className = "py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5";
+        emailLabel.innerText = "Email Dosen / NIP";
+        emailInput.value = "muhammadhakiki@unesa.ac.id";
+        submitText.innerText = "Masuk sebagai Dosen";
+      }
+    }
+
+    function populateRoleDropdowns(role) {
+      const matSel = document.getElementById('select-materi-matkul');
+      const diskSel = document.getElementById('diskusi-matkul-select');
+      const list = role === 'dosen' ? dosenCourses : allTenCourses;
+
+      if (matSel) {
+        matSel.innerHTML = '';
+        list.forEach((c, idx) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.text = role === 'dosen' ? `${c} (Kelas Ampuan)` : `${idx + 1}. ${c}`;
+          if (c === 'Pengembangan Bahan Ajar') opt.selected = true;
+          matSel.add(opt);
+        });
+      }
+
+      if (diskSel) {
+        diskSel.innerHTML = '';
+        list.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.text = `Forum: ${c}`;
+          if (c === 'Pengembangan Bahan Ajar') opt.selected = true;
+          diskSel.add(opt);
+        });
+      }
+    }
+
+    function applyRoleUI(role, customName = null, customEmail = null) {
+      currentUserRole = role;
+      populateRoleDropdowns(role);
+
+      const heroMhs = document.getElementById('hero-mahasiswa');
+      const heroDosen = document.getElementById('hero-dosen');
+      const qMenuMhs = document.getElementById('quick-menu-mahasiswa');
+      const qMenuDosen = document.getElementById('quick-menu-dosen');
+      const headerPill = document.getElementById('header-role-pill');
+      const btnAddMatInline = document.getElementById('btn-dosen-add-materi-inline');
+
+      const kuisMhsView = document.getElementById('kuis-mahasiswa-view');
+      const kuisDosenView = document.getElementById('kuis-dosen-view');
+      const tugasMhsView = document.getElementById('tugas-mahasiswa-view');
+      const tugasDosenView = document.getElementById('tugas-dosen-view');
+
+      if (role === 'dosen') {
+        currentUserName = customName || 'Muhammad Hakiki, S.Pd., M.Pd.';
+        heroMhs.classList.add('hidden');
+        heroDosen.classList.remove('hidden');
+        qMenuMhs.classList.add('hidden');
+        qMenuDosen.classList.remove('hidden');
+        btnAddMatInline.classList.remove('hidden');
+
+        kuisMhsView.classList.add('hidden');
+        kuisDosenView.classList.remove('hidden');
+        tugasMhsView.classList.add('hidden');
+        tugasDosenView.classList.remove('hidden');
+
+        headerPill.innerText = 'DOSEN';
+        headerPill.className = "px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded text-[9px] font-extrabold uppercase";
+
+        document.getElementById('jadwal-page-title').innerText = 'Jadwal Mengajar Dosen (Senin - Jumat)';
+        document.getElementById('nav-jadwal-label').innerText = 'Jadwal Ajar';
+        document.getElementById('nav-materi-label').innerText = 'Upload';
+        document.getElementById('nav-tugas-label').innerText = 'Rekap Tugas';
+        document.getElementById('materi-filter-label').innerText = 'Kelola Materi & Pertemuan';
+
+        document.getElementById('profil-manual-btn-text').innerText = 'Buka Manual Book Dosen';
+        document.getElementById('home-dosen-name').innerText = currentUserName;
+        document.getElementById('card-id-label').innerText = 'KARTU IDENTITAS DOSEN';
+        document.getElementById('card-badge-1').innerText = 'S2 PENDIDIKAN';
+        document.getElementById('card-avatar-fallback').innerText = 'MH';
+        document.getElementById('card-student-name').innerText = currentUserName;
+        document.getElementById('card-id-number').innerText = 'NIP: 199008172019031012';
+        document.getElementById('card-role-sub').innerText = 'Dosen Pengampu • S1 PTI';
+        document.getElementById('profil-id-label').innerText = 'NIP';
+        document.getElementById('profil-id-val').innerText = '199008172019031012';
+        document.getElementById('profil-role-val').innerText = 'Dosen Pengampu';
+        document.getElementById('profil-email-text').innerText = customEmail || 'muhammadhakiki@unesa.ac.id';
+
+        renderDosenSoalList();
+      } else {
+        currentUserName = customName || 'CINTA MAULID CANDRA DININGRAT';
+        heroMhs.classList.remove('hidden');
+        heroDosen.classList.add('hidden');
+        qMenuMhs.classList.remove('hidden');
+        qMenuDosen.classList.add('hidden');
+        btnAddMatInline.classList.add('hidden');
+
+        kuisMhsView.classList.remove('hidden');
+        kuisDosenView.classList.add('hidden');
+        tugasMhsView.classList.remove('hidden');
+        tugasDosenView.classList.add('hidden');
+
+        headerPill.innerText = 'MHS';
+        headerPill.className = "px-1.5 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded text-[9px] font-extrabold uppercase";
+
+        document.getElementById('jadwal-page-title').innerText = 'Jadwal Kuliah Mahasiswa';
+        document.getElementById('nav-jadwal-label').innerText = 'Jadwal';
+        document.getElementById('nav-materi-label').innerText = 'Materi';
+        document.getElementById('nav-tugas-label').innerText = 'Tugas';
+        document.getElementById('materi-filter-label').innerText = 'Pilih Mata Kuliah & Pertemuan';
+
+        document.getElementById('profil-manual-btn-text').innerText = 'Buka Manual Book Mahasiswa';
+        document.getElementById('home-student-name').innerText = currentUserName;
+        document.getElementById('home-avatar-fallback').innerText = currentUserName.charAt(0).toUpperCase();
+        document.getElementById('card-id-label').innerText = 'KARTU TANDA MAHASISWA';
+        document.getElementById('card-badge-1').innerText = 'IPK 3.92';
+        document.getElementById('card-avatar-fallback').innerText = currentUserName.charAt(0).toUpperCase();
+        document.getElementById('card-student-name').innerText = currentUserName;
+        document.getElementById('card-id-number').innerText = 'NIM: 25050974180';
+        document.getElementById('card-role-sub').innerText = 'Mahasiswa • S1 PTI • 2025E';
+        document.getElementById('profil-id-label').innerText = 'NIM';
+        document.getElementById('profil-id-val').innerText = '25050974180';
+        document.getElementById('profil-role-val').innerText = 'Mahasiswa';
+        document.getElementById('profil-email-text').innerText = customEmail || '25050974180@mhs.unesa.ac.id';
+      }
+
+      renderHomeTodayCourses();
+      const todayKey = getActualTodayKey();
+      const defaultScheduleDay = ['senin', 'selasa', 'rabu', 'kamis', 'jumat'].includes(todayKey) ? todayKey : 'senin';
+      filterJadwalHari(defaultScheduleDay);
+      renderDiskusiMessages();
+      renderMateriList();
+    }
+
+    function goToLoginScreen() {
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-register').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function goToRegisterScreen() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-register').classList.remove('hidden');
+    }
+
+    function backToLoginFromRegister() {
+      document.getElementById('screen-register').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function handleRegister() {
+      const role = document.getElementById('reg-role').value;
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const passConfirm = document.getElementById('reg-pass-confirm').value;
+
+      if (!name || !email || !pass || !passConfirm) {
+        showAppToast("Harap lengkapi semua kolom pendaftaran!");
+        return;
+      }
+      if (pass !== passConfirm) {
+        showAppToast("Kata sandi dan konfirmasi tidak cocok!");
+        return;
+      }
+
+      applyRoleUI(role, name, email);
+      document.getElementById('screen-register').classList.add('hidden');
+      showAppToast(`Akun ${role === 'dosen' ? 'Dosen' : 'Mahasiswa'} berhasil dibuat!`);
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-pass').value;
+      if (!email || !pass) {
+        showAppToast("Harap masukkan email dan kata sandi!");
+        return;
+      }
+      applyRoleUI(currentUserRole, null, email);
+      document.getElementById('screen-login').classList.add('hidden');
+      showAppToast(`Selamat datang (${currentUserRole === 'dosen' ? 'Dosen' : 'Mahasiswa'})!`);
+    }
+
+    function openGooglePickerModal() {
+      document.getElementById('google-picker-modal').classList.remove('hidden');
+    }
+    function closeGooglePickerModal() {
+      document.getElementById('google-picker-modal').classList.add('hidden');
+    }
+
+    function selectGoogleAccount(email, role) {
+      closeGooglePickerModal();
+      applyRoleUI(role, null, email);
+      document.getElementById('screen-login').classList.add('hidden');
+      showAppToast(`Login Google (${role === 'dosen' ? 'Dosen' : 'Mahasiswa'}) berhasil!`);
+    }
+
+    function handleLogout() {
+      document.getElementById('screen-login').classList.remove('hidden');
+      switchTab('home');
+      showAppToast("Anda telah keluar dari akun.");
+    }
+
+    // MANUAL BOOK DINAMIS
+    function openManualBookModal() {
+      const header = document.getElementById('manual-modal-header');
+      const content = document.getElementById('manual-modal-content');
+
+      if (currentUserRole === 'dosen') {
+        header.innerText = "Manual Book Dosen Pengampu";
+        content.innerHTML = `
+          <div class="bg-emerald-600 text-white p-3.5 rounded-2xl shadow">
+            <h4 class="font-extrabold text-sm">Panduan Dosen • aycinLearn LMS</h4>
+            <p class="text-[11px] text-emerald-100 mt-0.5">Pengelolaan Perkuliahan, Materi, QR Presensi & Evaluasi</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">1. Jadwal Mengajar & QR Presensi Kelas</h5>
+            <p class="text-[11px]">Jadwal mengajar hari ini tampil otomatis di <b>Beranda</b>. Tekan tombol <b>Semua</b> untuk melihat jadwal Senin–Jumat, atau tekan <b>QR Presensi</b> untuk menampilkan QR di proyektor.</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">2. Upload Materi (PDF / Video MP4 / YouTube)</h5>
+            <p class="text-[11px]">Buka menu <b>Upload / Materi</b>, pilih mata kuliah ampuan <i>Pengembangan Bahan Ajar</i> serta Pertemuan 1–16, lalu tekan tombol <b>+ Upload Materi</b>.</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">3. Bank Soal Pretest/Posttest & Rekap Tugas</h5>
+            <p class="text-[11px]">Gunakan menu <b>Buat Soal</b> untuk menambah soal evaluasi baru dan melihat <b>Rekap Nilai</b>. Gunakan tab <b>Rekap Tugas</b> untuk memeriksa file PDF/ZIP mahasiswa.</p>
+          </div>
+        `;
+      } else {
+        header.innerText = "Manual Book Mahasiswa";
+        content.innerHTML = `
+          <div class="bg-indigo-600 text-white p-3.5 rounded-2xl shadow">
+            <h4 class="font-extrabold text-sm">Panduan Mahasiswa • aycinLearn LMS</h4>
+            <p class="text-[11px] text-indigo-100 mt-0.5">Prodi S1 Pendidikan Teknologi Informasi • UNESA</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">1. Jadwal Hari Ini & Riwayat Presensi</h5>
+            <p class="text-[11px]">Layar <b>Beranda</b> otomatis menampilkan mata kuliah <b>hari ini saja</b> lengkap dengan progres pertemuan, tombol <b>Riwayat Presensi</b>, dan tombol <b>Scan QR</b>. Tekan <b>Semua</b> untuk melihat jadwal Senin–Jumat.</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">2. Materi Pertemuan 1 - 16</h5>
+            <p class="text-[11px]">Pilih salah satu dari 10 mata kuliah dan nomor pertemuan pada menu <b>Materi</b> untuk menonton video pembelajaran dan mengunduh modul PDF.</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">3. Pretest, Posttest & Upload Tugas</h5>
+            <p class="text-[11px]">Kerjakan <b>Pretest</b> sebelum kuliah dan <b>Posttest</b> setelah materi. Unggah file tugas melalui menu <b>Tugas</b> dari Google Drive, Google Foto, atau Perangkat.</p>
+          </div>
+        `;
+      }
+      document.getElementById('manual-book-modal').classList.remove('hidden');
+    }
+    function closeManualBookModal() {
+      document.getElementById('manual-book-modal').classList.add('hidden');
+    }
+    function downloadManualBookFile() {
+      const title = currentUserRole === 'dosen' ? "Manual_Book_Dosen_aycinLearn.txt" : "Manual_Book_Mahasiswa_aycinLearn.txt";
+      const text = currentUserRole === 'dosen'
+        ? "MANUAL BOOK DOSEN - AYCINLEARN LMS\nDosen: Muhammad Hakiki, S.Pd., M.Pd.\nMata Kuliah: Pengembangan Bahan Ajar\n1. Jadwal Mengajar Hari Ini & Senin - Jumat\n2. QR Presensi & Daftar Hadir Mahasiswa\n3. Upload Materi PDF, Video MP4 & Link YouTube\n4. Buat Soal Pretest/Posttest & Penilaian Tugas Mahasiswa"
+        : "MANUAL BOOK MAHASISWA - AYCINLEARN LMS\n1. Jadwal Kuliah Hari Ini, Progres Pertemuan, Riwayat Presensi & Scan QR\n2. Akses Materi Pertemuan 1-16 (10 Mata Kuliah)\n3. Pretest & Posttest Evaluasi Belajar\n4. Upload Tugas via Google Drive / Foto / Perangkat";
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = title;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAppToast(`${title} berhasil diunduh!`);
+    }
+
+    // NOTIFIKASI DINAMIS
+    function openNotifModal() {
+      const body = document.getElementById('notif-list-body');
+      if (currentUserRole === 'dosen') {
+        body.innerHTML = `
+          <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900">
+            <p class="font-bold text-emerald-700 dark:text-emerald-300">36 Tugas Baru Dikumpulkan</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Mahasiswa telah mengunggah Tugas 3 Pengembangan Bahan Ajar.</p>
+          </div>
+          <div class="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl border border-indigo-100 dark:border-indigo-900">
+            <p class="font-bold text-indigo-700 dark:text-indigo-300">Presensi Kelas PTI 2025 A</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">38 dari 39 mahasiswa telah melakukan scan QR Pertemuan 9.</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl border border-indigo-100 dark:border-indigo-900">
+            <p class="font-bold text-indigo-700 dark:text-indigo-300">Materi Baru Pertemuan 9</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Dosen pengampu telah mengunggah modul dan video pembelajaran terbaru.</p>
+          </div>
+          <div class="p-2.5 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-100 dark:border-amber-900">
+            <p class="font-bold text-amber-700 dark:text-amber-300">Pengingat Tugas 3</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Deadline Video Pembelajaran Mikro & LKPD besok pukul 23.59 WIB.</p>
+          </div>
+        `;
+      }
+      document.getElementById('notif-modal').classList.remove('hidden');
+      document.getElementById('notif-badge-dot').classList.add('hidden');
+    }
+    function closeNotifModal() {
+      document.getElementById('notif-modal').classList.add('hidden');
+    }
+
+    // LIVE ZOOM MODAL
+    let isZoomMicMuted = false;
+    let isZoomCamOff = false;
+    function openZoomModalWithCourse(courseName, dosenName) {
+      document.getElementById('zoom-modal-course').innerText = courseName;
+      document.getElementById('zoom-dosen-name').innerText = dosenName;
+      const initials = dosenName.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+      document.getElementById('zoom-dosen-avatar').innerText = initials || 'DS';
+      document.getElementById('zoom-modal').classList.remove('hidden');
+    }
+    function closeZoomModal() {
+      document.getElementById('zoom-modal').classList.add('hidden');
+    }
+    function toggleZoomAudio() {
+      isZoomMicMuted = !isZoomMicMuted;
+      const icon = document.getElementById('zoom-mic-icon');
+      const txt = document.getElementById('zoom-mic-text');
+      const btn = document.getElementById('zoom-mic-btn');
+      if (isZoomMicMuted) {
+        icon.className = "fa-solid fa-microphone-slash text-sm mb-1 text-rose-500";
+        txt.innerText = "Unmute";
+        btn.classList.add('text-rose-400');
+      } else {
+        icon.className = "fa-solid fa-microphone text-sm mb-1";
+        txt.innerText = "Mute";
+        btn.classList.remove('text-rose-400');
+      }
+    }
+    function toggleZoomVideo() {
+      isZoomCamOff = !isZoomCamOff;
+      const icon = document.getElementById('zoom-cam-icon');
+      const txt = document.getElementById('zoom-cam-text');
+      const btn = document.getElementById('zoom-cam-btn');
+      if (isZoomCamOff) {
+        icon.className = "fa-solid fa-video-slash text-sm mb-1 text-rose-500";
+        txt.innerText = "Start Video";
+        btn.classList.add('text-rose-400');
+      } else {
+        icon.className = "fa-solid fa-video text-sm mb-1";
+        txt.innerText = "Stop Video";
+        btn.classList.remove('text-rose-400');
+      }
+    }
+
+    // DOSEN QR GENERATOR & DAFTAR HADIR MAHASISWA
+    function openDosenQRGeneratorModal(matkul) {
+      document.getElementById('dosen-qr-title').innerText = `${matkul} • Pertemuan 9`;
+      document.getElementById('dosen-qr-gen-modal').classList.remove('hidden');
+    }
+    function closeDosenQRGeneratorModal() {
+      document.getElementById('dosen-qr-gen-modal').classList.add('hidden');
+    }
+
+    const mockStudentsAttendance = [
+      { nim: "25050974180", nama: "Cinta Maulid Candra Diningrat", status: "Hadir" },
+      { nim: "25050974181", nama: "Ahmad Fauzan", status: "Hadir" },
+      { nim: "25050974182", nama: "Nadia Putri Rahmawati", status: "Hadir" },
+      { nim: "25050974183", nama: "Rizky Aditya Pratama", status: "Izin" },
+      { nim: "25050974184", nama: "Siti Nurhaliza", status: "Hadir" }
+    ];
+
+    function openDaftarHadirDosenModal(matkul) {
+      document.getElementById('daftar-hadir-title').innerText = `Daftar Hadir: ${matkul}`;
+      const list = document.getElementById('daftar-hadir-list');
+      list.innerHTML = '';
+      mockStudentsAttendance.forEach((mhs, idx) => {
+        const div = document.createElement('div');
+        div.className = "p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center justify-between";
+        div.innerHTML = `
+          <div class="min-w-0 pr-2">
+            <p class="font-bold text-slate-800 dark:text-white truncate">${mhs.nama}</p>
+            <p class="text-[10px] text-slate-400">NIM: ${mhs.nim}</p>
+          </div>
+          <select onchange="mockStudentsAttendance[${idx}].status=this.value" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-700">
+            <option value="Hadir" ${mhs.status==='Hadir'?'selected':''}>Hadir</option>
+            <option value="Izin" ${mhs.status==='Izin'?'selected':''}>Izin</option>
+            <option value="Sakit" ${mhs.status==='Sakit'?'selected':''}>Sakit</option>
+            <option value="Alpa" ${mhs.status==='Alpa'?'selected':''}>Alpa</option>
+          </select>
+        `;
+        list.appendChild(div);
+      });
+      document.getElementById('daftar-hadir-dosen-modal').classList.remove('hidden');
+    }
+    function closeDaftarHadirDosenModal() {
+      document.getElementById('daftar-hadir-dosen-modal').classList.add('hidden');
+    }
+
+    // JADWAL KULIAH MAHASISWA ASLI (10 MATA KULIAH)
+    const scheduleDataMahasiswa = {
+      senin: [
+        { nama: "Evaluasi Belajar dan Pembelajaran", sks: "2 SKS", jam: "08.40 - 10.20", ruang: "A10.01.19", dosen: "Eko Hariadi", kelas: "2025E", progress: 93 },
+        { nama: "Struktur Data", sks: "3 SKS", jam: "12.00 - 13.50", ruang: "A10.04.09", dosen: "Ramadhan Cakra", kelas: "2025E", progress: 88 },
+        { nama: "Statistika", sks: "2 SKS", jam: "16.20 - 18.00", ruang: "A10.04.09", dosen: "Yeni Anistyasari", kelas: "2025E", progress: 93 }
+      ],
+      selasa: [
+        { nama: "Jaringan Komputer", sks: "3 SKS", jam: "08.40 - 10.20", ruang: "A10.04.09", dosen: "Mohammad Wildan Habibi", kelas: "2025E", progress: 86 },
+        { nama: "Grafika Komputer", sks: "2 SKS", jam: "10.20 - 12.00", ruang: "A10.02.03", dosen: "Bambang Sujatmiko", kelas: "2025E", progress: 100 },
+        { nama: "Interaksi Manusia dan Komputer", sks: "2 SKS", jam: "13.00 - 14.40", ruang: "A10.04.07", dosen: "Atan Pramana", kelas: "2025E", progress: 90 }
+      ],
+      rabu: [],
+      kamis: [
+        { nama: "Pemrograman Visual", sks: "3 SKS", jam: "07.00 - 08.40", ruang: "A10.04.11", dosen: "Ramadhan Cakra", kelas: "2025E", progress: 88 },
+        { nama: "Matematika Diskrit", sks: "2 SKS", jam: "08.40 - 10.20", ruang: "A10.04.05", dosen: "Yeni Anistyasari", kelas: "2025E", progress: 92 },
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "16.20 - 18.00", ruang: "A10.04.11", dosen: "Muhammad Hakiki, S.Pd., M.Pd.", kelas: "2025E", progress: 94 }
+      ],
+      jumat: [
+        { nama: "Pemrograman Mobile", sks: "3 SKS", jam: "07.00 - 08.40", ruang: "A10.04.11", dosen: "Rizki Basatha", kelas: "2025E", progress: 89 }
+      ]
+    };
+
+    // JADWAL MENGAJAR DOSEN MUHAMMAD HAKIKI, S.PD., M.PD. (SENIN - JUMAT)
+    const scheduleDataDosen = {
+      senin: [
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "08.40 - 10.20", ruang: "A10.02.02", kelas: "2025A", mhsCount: "39 Mahasiswa", progress: 93 }
+      ],
+      selasa: [
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "10.20 - 12.00", ruang: "A10.03.01", kelas: "2025B", mhsCount: "38 Mahasiswa", progress: 88 }
+      ],
+      rabu: [
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "07.50 - 09.30", ruang: "Lab Microteaching", kelas: "2025C", mhsCount: "40 Mahasiswa", progress: 90 }
+      ],
+      kamis: [
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "16.20 - 18.00", ruang: "A10.04.11", kelas: "2025D", mhsCount: "39 Mahasiswa", progress: 94 }
+      ],
+      jumat: [
+        { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "13.00 - 14.40", ruang: "A10.02.04", kelas: "2025E", mhsCount: "39 Mahasiswa", progress: 87 }
+      ]
+    };
+
+    function filterJadwalHari(hari) {
+      document.querySelectorAll('.hari-filter-btn').forEach(btn => {
+        btn.className = "hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition";
+      });
+      const activeBtn = document.getElementById('btn-hari-' + hari);
+      if (activeBtn) {
+        activeBtn.className = "hari-filter-btn px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white flex-shrink-0 transition shadow-sm";
+      }
+
+      const container = document.getElementById('jadwal-list-container');
+      container.innerHTML = '';
+
+      const sourceData = currentUserRole === 'dosen' ? scheduleDataDosen : scheduleDataMahasiswa;
+      const list = sourceData[hari] || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 text-center space-y-1.5">
+            <i class="fa-regular fa-calendar-xmark text-2xl text-slate-400"></i>
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">${currentUserRole === 'dosen' ? 'Tidak Ada Jadwal Mengajar' : 'Tidak Ada Jadwal Kuliah'}</p>
+            <p class="text-[11px] text-slate-500">Tidak ada jadwal perkuliahan tatap muka pada hari ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach(mk => {
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5";
+
+        if (currentUserRole === 'dosen') {
+          card.innerHTML = `
+            <div class="flex justify-between items-center text-[10px] font-bold">
+              <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 rounded">${mk.sks} • ${mk.jam}</span>
+              <span class="text-slate-400"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${mk.ruang} (${mk.kelas})</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-slate-100 text-xs">${mk.nama}</h4>
+              <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-users text-emerald-500 mr-1"></i>Peserta: ${mk.mhsCount}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+              <button onclick="openDosenQRGeneratorModal('${mk.nama}')" class="flex-1 py-1.5 bg-emerald-600 text-white rounded-lg text-[11px] font-bold hover:bg-emerald-700 transition"><i class="fa-solid fa-qrcode mr-1"></i> Tampilkan QR</button>
+              <button onclick="openDaftarHadirDosenModal('${mk.nama}')" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-200 transition">Daftar Hadir</button>
+              <button onclick="openMateriFromSchedule('${mk.nama}')" class="px-2.5 py-1.5 bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 rounded-lg text-[11px] font-bold hover:bg-purple-200 transition">Upload</button>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex justify-between items-center text-[10px] font-bold">
+              <span class="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 rounded">${mk.sks} • ${mk.jam}</span>
+              <span class="text-slate-400"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${mk.ruang} • ${mk.kelas}</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-slate-100 text-xs">${mk.nama}</h4>
+              <p class="text-[11px] text-slate-500 mt-0.5 uppercase"><i class="fa-solid fa-user-tie text-indigo-500 mr-1"></i>${mk.dosen}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+              <button onclick="openQRModal('${mk.nama}')" class="flex-1 py-1.5 bg-indigo-600 text-white rounded-lg text-[11px] font-bold hover:bg-indigo-700 transition"><i class="fa-solid fa-qrcode mr-1"></i> Scan QR</button>
+              <button onclick="openMateriFromSchedule('${mk.nama}')" class="px-2.5 py-1.5 bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 rounded-lg text-[11px] font-bold hover:bg-purple-200 transition"><i class="fa-solid fa-book-open mr-1"></i> Materi</button>
+              <button onclick="openHistory16Modal('${mk.nama}')" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-200 transition">Riwayat</button>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    // ========================================================
+    // DATABASE MATERI LENGKAP (16 PERTEMUAN UNTUK 10 MATA KULIAH)
+    // ========================================================
+    let selectedPertemuan = 9;
+
+    const sessionTopicsByCourse = {
+      "Pengembangan Bahan Ajar": [
+        "Kontrak Kuliah & Hakikat Bahan Ajar", "Analisis Kurikulum & Capaian Pembelajaran (CPMK)",
+        "Taksonomi Bloom & Perumusan Tujuan Pembelajaran", "Model Pengembangan Bahan Ajar ADDIE & 4D",
+        "Penyusunan Modul Cetak & Handout Perkuliahan", "Desain Lembar Kerja Peserta Didik (LKPD) Digital",
+        "Pengembangan E-Modul Interaktif (Flipbook/EPUB)", "Ujian Tengah Semester (UTS) & Review Rancangan",
+        "Perekaman & Editing Video Pembelajaran Mikro", "Integrasi Multimedia & Animasi pada Bahan Ajar",
+        "Pengembangan Bahan Ajar Berbasis Web & LMS", "Pemanfaatan Augmented Reality (AR) untuk Bahan Ajar",
+        "Instrumen Validasi Ahli Materi & Ahli Media", "Uji Coba Kelompok Kecil & Revisi Produk",
+        "Uji Efektivitas & Kepraktisan Bahan Ajar", "Presentasi Produk Akhir & Ujian Akhir Semester (UAS)"
+      ],
+      "Pemrograman Mobile": [
+        "Kontrak Kuliah & Pengenalan Ekosistem Mobile", "Instalasi Android Studio & Arsitektur Android",
+        "Dasar Bahasa Kotlin & Pemrograman Berorientasi Objek", "Desain Antarmuka XML & ConstraintLayout",
+        "Activity Lifecycle, Intent & Navigasi Layar", "RecyclerView, Adapter & List Dinamis",
+        "Material Design & Komponen UI Modern", "Ujian Tengah Semester (UTS) & Review Proyek",
+        "WebView, Hybrid App & Layout Responsif", "Penyimpanan Lokal dengan SharedPreferences & SQLite",
+        "Room Persistence Library & Arsitektur MVVM", "Konsumsi REST API dengan Retrofit & JSON",
+        "Integrasi Sensor Perangkat, Kamera & QR Scanner", "Push Notification & Background Services",
+        "Pengujian Aplikasi, Debugging & Optimasi Performa", "Build Signed APK & Ujian Akhir Semester (UAS)"
+      ],
+      "Evaluasi Belajar dan Pembelajaran": [
+        "Konsep Dasar Pengukuran, Penilaian & Evaluasi", "Taksonomi Tujuan Pendidikan (Kognitif, Afektif, Psikomotor)",
+        "Perencanaan Tes & Penyusunan Kisi-Kisi Soal", "Pengembangan Tes Objektif & Tes Uraian",
+        "Penilaian Autentik, Portofolio & Rubrik Kinerja", "Validitas & Reliabilitas Instrumen Evaluasi",
+        "Analisis Tingkat Kesukaran & Daya Pembeda Butir Soal", "Ujian Tengah Semester (UTS)",
+        "Evaluasi Pembelajaran Berbasis Komputer (CBT)", "Pengolahan Skor, Konversi Nilai & Acuan Penilaian",
+        "Asesmen Diagnostik & Pembelajaran Remedial", "Evaluasi Program Pembelajaran Model CIPP",
+        "Survei Kepuasan Belajar & Instrumen Non-Tes", "Analisis Butir Soal dengan Aplikasi Statistik",
+        "Pelaporan Hasil Belajar & Umpan Balik Siswa", "Ujian Akhir Semester (UAS)"
+      ],
+      "Struktur Data": [
+        "Pengenalan Struktur Data & Analisis Kompleksitas (Big-O)", "Array Satu Dimensi, Multidimensi & Matriks",
+        "Pointer, Referensi & Manajemen Memori Dinamis", "Singly Linked List (Operasi Insert, Delete, Search)",
+        "Doubly Linked List & Circular Linked List", "Struktur Data Stack (Tumpukan) & Aplikasi Notasi Postfix",
+        "Struktur Data Queue (Antrean), Circular & Priority Queue", "Ujian Tengah Semester (UTS)",
+        "Rekursi & Algoritma Divide and Conquer", "Binary Tree & Traversal (Preorder, Inorder, Postorder)",
+        "Binary Search Tree (BST) & Operasi Penyeimbangan", "AVL Tree & Heap (Min-Heap / Max-Heap)",
+        "Tabel Hash (Hash Table) & Penanganan Kolisi", "Representasi Graf (Adjacency Matrix & List)",
+        "Algoritma Penelusuran Graf (BFS, DFS & Dijkstra)", "Ujian Akhir Semester (UAS)"
+      ],
+      "Statistika": [
+        "Pengantar Statistika Pendidikan & Skala Pengukuran", "Penyajian Data: Tabel Distribusi Frekuensi & Grafik",
+        "Ukuran Pemusatan Data (Mean, Median, Modus)", "Ukuran Letak Data (Kuartil, Desil, Persentil)",
+        "Ukuran Penyebaran Data (Varians & Simpangan Baku)", "Teori Peluang & Distribusi Probabilitas Diskrit",
+        "Distribusi Normal & Penggunaan Tabel Z", "Ujian Tengah Semester (UTS)",
+        "Teknik Sampling & Distribusi Penarikan Sampel", "Pengujian Hipotesis Satu Sampel (Uji-t & Uji-z)",
+        "Uji Normalitas & Uji Homogenitas Data Penelitian", "Uji Hipotesis Dua Sampel Independen & Berpasangan",
+        "Analisis Varians Satu Arah (One-Way ANOVA)", "Analisis Korelasi Pearson & Spearman",
+        "Analisis Regresi Linear Sederhana & Interpretasi", "Ujian Akhir Semester (UAS)"
+      ],
+      "Jaringan Komputer": [
+        "Konsep Dasar Jaringan Komputer & Topologi", "Model Referensi OSI 7 Layer & TCP/IP",
+        "Media Transmisi Kabel (UTP, Fiber Optik) & Nirkabel", "Pengalamatan IPv4, Subnetting & CIDR",
+        "Pengenalan IPv6 & Transisi Jaringan Modern", "Konfigurasi Switch, VLAN & Trunking",
+        "Routing Statis & Dinamis (RIP, OSPF)", "Ujian Tengah Semester (UTS)",
+        "Konfigurasi DHCP Server, DNS & Web Server", "Protokol Lapisan Transport (TCP vs UDP)",
+        "Jaringan Nirkabel (WLAN), Access Point & Keamanan Wi-Fi", "Network Address Translation (NAT) & Port Forwarding",
+        "Keamanan Jaringan, Firewall & Access Control List", "Analisis Paket Data Menggunakan Wireshark",
+        "Troubleshooting Jaringan & Perancangan Topologi Kampus", "Ujian Akhir Semester (UAS)"
+      ],
+      "Grafika Komputer": [
+        "Pengantar Grafika Komputer & Aplikasi Visual", "Sistem Koordinat Layar & Primitif Grafik",
+        "Algoritma Pembentukan Garis (DDA & Bresenham)", "Algoritma Pembentukan Lingkaran & Elips",
+        "Pewarnaan Poligon (Scan-Line & Flood Fill)", "Transformasi Geometri 2D (Translasi, Rotasi, Skala)",
+        "Matriks Homogen & Transformasi Komposit 2D", "Ujian Tengah Semester (UTS)",
+        "Windowing, Viewport & Algoritma Clipping Garis", "Proyeksi 3D (Ortografik & Perspektif)",
+        "Transformasi Objek 3D & Pemodelan Mesh", "Deteksi Permukaan Tersembunyi (Z-Buffer)",
+        "Model Pencahayaan (Ambient, Diffuse, Specular) & Shading", "Pemetaan Tekstur (Texture Mapping) pada Objek 3D",
+        "Dasar Animasi Komputer & Keyframing", "Ujian Akhir Semester (UAS)"
+      ],
+      "Interaksi Manusia dan Komputer": [
+        "Pengantar IMK, Usability & User Experience (UX)", "Faktor Manusia: Persepsi Visual, Memori & Kognisi",
+        "Prinsip Desain Antarmuka (8 Golden Rules Shneiderman)", "User Research, Persona & User Journey Mapping",
+        "Arsitektur Informasi, Sitemap & User Flow", "Sketsa Wireframing Low-Fidelity",
+        "Desain Sistem (Color, Typography, Iconography)", "Ujian Tengah Semester (UTS)",
+        "Prototyping Interaktif High-Fidelity dengan Figma", "Desain Responsif untuk Perangkat Mobile & Web",
+        "Aksesibilitas Digital (WCAG) & Desain Inklusif", "Microinteractions & Umpan Balik Sistem",
+        "Metode Heuristic Evaluation (10 Prinsip Nielsen)", "Perencanaan & Pelaksanaan Usability Testing",
+        "Analisis Hasil Pengujian & Iterasi Desain UI/UX", "Ujian Akhir Semester (UAS)"
+      ],
+      "Pemrograman Visual": [
+        "Pengantar Pemrograman Visual & Event-Driven", "Pengenalan IDE & Struktur Proyek Aplikasi Desktop",
+        "Kontrol Dasar Form (Label, TextBox, Button, ComboBox)", "Tipe Data, Variabel, Percabangan & Perulangan",
+        "Validasi Input Pengguna & Penanganan Eksepsi", "MenuStrip, ToolStrip, Dialog & Multi-Form",
+        "Pemrograman Berorientasi Objek dalam Aplikasi Visual", "Ujian Tengah Semester (UTS)",
+        "Koneksi Database Relasional (MySQL / SQL Server)", "Operasi CRUD (Create, Read, Update, Delete) Data",
+        "Pencarian Data, Filter & Tampilan DataGridView", "Autentikasi Login & Hak Akses Pengguna",
+        "Pembuatan Laporan Cetak & Ekspor PDF/Excel", "Desain Dashboard Aplikasi Manajemen",
+        "Packaging Installer Aplikasi Desktop (.exe)", "Ujian Akhir Semester (UAS)"
+      ],
+      "Matematika Diskrit": [
+        "Logika Proposisi, Tabel Kebenaran & Ekuivalensi", "Logika Predikat & Kuantor Matematika",
+        "Metode Pembuktian Matematis & Induksi Matematika", "Teori Himpunan, Operasi Himpunan & Diagram Venn",
+        "Relasi Biner, Sifat Relasi & Relasi Ekuivalensi", "Fungsi Injektif, Surjektif, Bijektif & Komposisi",
+        "Kaidah Dasar Pencacahan (Permutasi & Kombinasi)", "Ujian Tengah Semester (UTS)",
+        "Prinsip Sarang Merpati (Pigeonhole Principle)", "Relasi Rekurensi & Barisan Bilangan",
+        "Pengantar Teori Graf & Jenis-Jenis Graf", "Lintasan Euler, Sirkuit Hamilton & Graf Planar",
+        "Pewarnaan Graf (Graph Coloring) & Aplikasinya", "Teori Pohon (Tree), Pohon Berakar & Spanning Tree",
+        "Aljabar Boolean & Penyederhanaan Rangkaian Logika", "Ujian Akhir Semester (UAS)"
+      ]
+    };
+
+    const customUploadedMateri = [];
+
+    function openAddMateriModal() {
+      document.getElementById('add-materi-modal').classList.remove('hidden');
+    }
+    function closeAddMateriModal() {
+      document.getElementById('add-materi-modal').classList.add('hidden');
+    }
+    function saveNewMateriDosen() {
+      const course = document.getElementById('new-mat-course').value;
+      const pert = parseInt(document.getElementById('new-mat-pertemuan').value);
+      const type = document.getElementById('new-mat-type').value;
+      const title = document.getElementById('new-mat-title').value.trim();
+      const url = document.getElementById('new-mat-url').value.trim();
+
+      if (!title) {
+        showAppToast("Masukkan judul materi terlebih dahulu!");
+        return;
+      }
+
+      customUploadedMateri.push({ course, pert, type, title, url: url || "https://www.youtube.com/watch?v=EExSSotojVI" });
+      document.getElementById('new-mat-title').value = '';
+      document.getElementById('new-mat-url').value = '';
+      closeAddMateriModal();
+
+      document.getElementById('select-materi-matkul').value = course;
+      selectedPertemuan = pert;
+      renderPertemuanPills();
+      renderMateriList();
+      showAppToast(`Materi "${title}" berhasil dipublikasikan ke Pertemuan ${pert}!`);
+    }
+
+    function renderPertemuanPills() {
+      const container = document.getElementById('pertemuan-pills-container');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 1; i <= 16; i++) {
+        const btn = document.createElement('button');
+        const isActive = (i === selectedPertemuan);
+        btn.className = isActive
+          ? "px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white flex-shrink-0 shadow-sm transition"
+          : "px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 hover:bg-slate-200 transition";
+        btn.innerText = `P${i}`;
+        btn.onclick = () => {
+          selectedPertemuan = i;
+          renderPertemuanPills();
+          renderMateriList();
+        };
+        container.appendChild(btn);
+      }
+    }
+
+    function getMateriForCourseAndSession(courseName, pert) {
+      const topics = sessionTopicsByCourse[courseName] || [];
+      const topicTitle = topics[pert - 1] || `Topik Pertemuan ${pert}`;
+      const shortSlug = courseName.replace(/[^a-zA-Z0-9]/g, '_');
+
+      const isUTS = (pert === 8);
+      const isUAS = (pert === 16);
+
+      const items = [
+        {
+          type: 'pdf',
+          title: isUTS ? `Kisi-Kisi & Panduan UTS - ${courseName}` : (isUAS ? `Panduan Proyek Akhir & UAS - ${courseName}` : `Modul P${pert}: ${topicTitle}`),
+          meta: `PDF • ${(1.4 + (pert % 4) * 0.5).toFixed(1)} MB • Pertemuan ${pert}`,
+          fileName: `${shortSlug}_Pertemuan_${pert}.pdf`,
+          topic: topicTitle
+        },
+        {
+          type: 'video',
+          title: `Video Pembelajaran P${pert}: ${topicTitle}`,
+          meta: `MP4 / YouTube • ${12 + (pert % 8)} Menit • Pertemuan ${pert}`,
+          youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(courseName + ' ' + topicTitle)}`,
+          topic: topicTitle
+        }
+      ];
+
+      customUploadedMateri.forEach(item => {
+        if (item.course === courseName && item.pert === pert) {
+          items.unshift({
+            type: item.type,
+            title: item.title,
+            meta: `${item.type.toUpperCase()} • Diunggah Dosen • Pertemuan ${pert}`,
+            fileName: item.url,
+            youtubeUrl: item.url,
+            topic: topicTitle
+          });
+        }
+      });
+
+      return { topicTitle, items };
+    }
+
+    function renderMateriList() {
+      const matkulSelect = document.getElementById('select-materi-matkul');
+      if (!matkulSelect) return;
+      const courseName = matkulSelect.value || "Pengembangan Bahan Ajar";
+      const { topicTitle, items } = getMateriForCourseAndSession(courseName, selectedPertemuan);
+
+      document.getElementById('materi-session-heading').innerText = `${courseName} • P${selectedPertemuan}`;
+      document.getElementById('materi-session-sub').innerText = topicTitle;
+      document.getElementById('materi-count-badge').innerText = `${items.length} Materi`;
+
+      const container = document.getElementById('materi-items-container');
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5";
+
+        let badgeClass = "bg-rose-100 text-rose-600";
+        let iconClass = "fa-solid fa-file-pdf";
+        let badgeLabel = "DOKUMEN PDF";
+        let btnLabel = "Baca Modul";
+
+        if (item.type === 'video' || item.type === 'youtube') {
+          badgeClass = "bg-purple-100 text-purple-600";
+          iconClass = item.type === 'youtube' ? "fa-brands fa-youtube" : "fa-solid fa-circle-play";
+          badgeLabel = item.type === 'youtube' ? "LINK YOUTUBE" : "VIDEO PEMBELAJARAN";
+          btnLabel = "Tonton Video";
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start space-x-3">
+            <div class="w-10 h-10 rounded-xl ${badgeClass} flex items-center justify-center text-lg flex-shrink-0">
+              <i class="${iconClass}"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded ${badgeClass}">${badgeLabel}</span>
+              <h4 class="font-bold text-slate-800 dark:text-slate-100 text-xs mt-1 leading-snug">${item.title}</h4>
+              <p class="text-[10px] text-slate-400 mt-0.5">${item.meta}</p>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="openPreviewMateriModal('${item.type}', '${item.title.replace(/'/g, "\\'")}', '${courseName.replace(/'/g, "\\'")}', ${selectedPertemuan}, '${item.topic.replace(/'/g, "\\'")}', '${(item.youtubeUrl || '').replace(/'/g, "\\'")}')" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5">
+              <i class="fa-solid ${item.type === 'pdf' ? 'fa-eye' : 'fa-play'}"></i>
+              <span>${btnLabel}</span>
+            </button>
+            <button onclick="downloadMateriFile('${(item.fileName || item.title).replace(/'/g, "\\'")}', '${courseName.replace(/'/g, "\\'")}', ${selectedPertemuan}, '${item.topic.replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openMateriFromSchedule(courseName) {
+      switchTab('materi');
+      const select = document.getElementById('select-materi-matkul');
+      if (select) select.value = courseName;
+      selectedPertemuan = 9;
+      renderPertemuanPills();
+      renderMateriList();
+    }
+
+    function openPreviewMateriModal(type, title, courseName, pert, topic, youtubeUrl) {
+      document.getElementById('preview-materi-title').innerText = title;
+      const body = document.getElementById('preview-materi-body');
+      const dlBtn = document.getElementById('preview-materi-download-btn');
+
+      dlBtn.onclick = () => downloadMateriFile(`${courseName}_P${pert}.txt`, courseName, pert, topic);
+
+      if (type === 'video' || type === 'youtube') {
+        body.innerHTML = `
+          <div class="w-full aspect-video bg-slate-950 rounded-xl overflow-hidden relative flex flex-col items-center justify-center text-white p-4 text-center border border-slate-700">
+            <div class="w-12 h-12 rounded-full bg-rose-600 flex items-center justify-center text-xl mb-2 shadow-lg animate-pulse">
+              <i class="fa-solid fa-play ml-0.5"></i>
+            </div>
+            <p class="font-bold text-xs">${title}</p>
+            <p class="text-[10px] text-slate-400 mt-1">${courseName} • Pertemuan ${pert}</p>
+            <a href="${youtubeUrl}" target="_blank" class="mt-3 px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-lg text-[10px] font-bold text-amber-300 inline-flex items-center space-x-1">
+              <i class="fa-brands fa-youtube"></i>
+              <span>Buka Video di YouTube</span>
+            </a>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl space-y-1.5">
+            <h5 class="font-extrabold text-slate-800 dark:text-white text-[11px]">Ringkasan Video Pertemuan ${pert}</h5>
+            <p class="text-[11px] leading-relaxed">Video ini menjelaskan konsep inti <b>${topic}</b> pada mata kuliah <b>${courseName}</b> beserta contoh implementasi praktis.</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl space-y-2.5 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <span class="text-[10px] font-extrabold text-indigo-600 uppercase">MODUL PERTEMUAN ${pert}</span>
+              <span class="text-[10px] text-slate-400">PTI UNESA</span>
+            </div>
+            <h4 class="font-extrabold text-slate-800 dark:text-white text-sm">${title}</h4>
+            <p class="text-[11px] font-semibold text-slate-500">Mata Kuliah: ${courseName}</p>
+            <div class="space-y-2 text-[11px] leading-relaxed pt-1">
+              <p><b>1. Capaian Pembelajaran:</b> Mahasiswa mampu memahami, menganalisis, dan menerapkan konsep <i>${topic}</i> secara sistematis.</p>
+              <p><b>2. Uraian Materi:</b> Pembahasan mencakup landasan teori, studi kasus, langkah perancangan, serta evaluasi penerapan <i>${topic}</i>.</p>
+              <p><b>3. Latihan & Posttest:</b> Setelah membaca modul ini, silakan kerjakan soal Posttest Pertemuan ${pert}.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('preview-materi-modal').classList.remove('hidden');
+    }
+
+    function closePreviewMateriModal() {
+      document.getElementById('preview-materi-modal').classList.add('hidden');
+    }
+
+    function downloadMateriFile(filename, courseName, pert, topic) {
+      const content = `MATERI PERKULIAHAN AYCINLEARN - PTI UNESA\nMata Kuliah: ${courseName}\nPertemuan: Ke-${pert}\nTopik: ${topic}\n\nRingkasan Materi:\nDokumen ini merupakan bahan ajar resmi untuk Pertemuan ${pert} pada mata kuliah ${courseName}.`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename.endsWith('.pdf') ? filename.replace('.pdf', '_Ringkasan.txt') : filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAppToast(`Materi Pertemuan ${pert} berhasil diunduh!`);
+    }
+
+    // ========================================================
+    // UPLOAD TUGAS (GOOGLE DRIVE / GOOGLE FOTO / FILE PERANGKAT)
+    // ========================================================
+    let selectedTaskFileName = "";
+    let selectedTaskSource = "";
+
+    function openUploadSourceModal() {
+      document.getElementById('upload-source-modal').classList.remove('hidden');
+    }
+    function closeUploadSourceModal() {
+      document.getElementById('upload-source-modal').classList.add('hidden');
+    }
+
+    function triggerFileExplorer() {
+      document.getElementById('real-file-input').click();
+    }
+
+    function handleFileSelected(input) {
+      if (input.files && input.files[0]) {
+        applySelectedTaskFile(input.files[0].name, "Penyimpanan Perangkat");
+      }
+    }
+
+    function openCloudPicker(sourceType) {
+      closeUploadSourceModal();
+      const modal = document.getElementById('cloud-picker-modal');
+      const title = document.getElementById('cloud-picker-title');
+      const list = document.getElementById('cloud-picker-list');
+      list.innerHTML = '';
+
+      if (sourceType === 'drive') {
+        title.innerText = "Google Drive Saya";
+        const files = [
+          { name: "E_Modul_Interaktif_ADDIE.pdf", size: "2.4 MB", icon: "fa-file-pdf text-rose-500" },
+          { name: "Storyboard_Video_Pembelajaran.docx", size: "1.8 MB", icon: "fa-file-word text-blue-600" },
+          { name: "Project_Bahan_Ajar_Digital.zip", size: "14.2 MB", icon: "fa-file-zipper text-amber-600" }
+        ];
+        files.forEach(f => {
+          const btn = document.createElement('button');
+          btn.className = "w-full p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 text-left";
+          btn.innerHTML = `<i class="fa-solid ${f.icon} text-lg"></i><div class="flex-1 min-w-0"><p class="font-bold text-slate-800 dark:text-white truncate">${f.name}</p><p class="text-[10px] text-slate-400">${f.size} • Google Drive</p></div>`;
+          btn.onclick = () => {
+            closeCloudPicker();
+            applySelectedTaskFile(f.name, "Google Drive");
+          };
+          list.appendChild(btn);
+        });
+      } else {
+        title.innerText = "Google Foto Terbaru";
+        const photos = [
+          { name: "IMG_20261208_LKPD_Digital.jpg", size: "1.9 MB" },
+          { name: "IMG_20261208_Desain_Modul.png", size: "2.3 MB" },
+          { name: "Screenshot_2026_Video_Mikro.png", size: "1.1 MB" }
+        ];
+        photos.forEach(p => {
+          const btn = document.createElement('button');
+          btn.className = "w-full p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 text-left";
+          btn.innerHTML = `<i class="fa-solid fa-image text-lg text-amber-500"></i><div class="flex-1 min-w-0"><p class="font-bold text-slate-800 dark:text-white truncate">${p.name}</p><p class="text-[10px] text-slate-400">${p.size} • Google Foto</p></div>`;
+          btn.onclick = () => {
+            closeCloudPicker();
+            applySelectedTaskFile(p.name, "Google Foto");
+          };
+          list.appendChild(btn);
+        });
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeCloudPicker() {
+      document.getElementById('cloud-picker-modal').classList.add('hidden');
+    }
+
+    function applySelectedTaskFile(fileName, sourceName) {
+      selectedTaskFileName = fileName;
+      selectedTaskSource = sourceName;
+      document.getElementById('file-status-text').innerText = `File Siap: ${fileName}`;
+      document.getElementById('file-source-badge').innerText = `Sumber: ${sourceName}`;
+      document.getElementById('btn-submit-tugas').classList.remove('hidden');
+      showAppToast(`Berkas dari ${sourceName} berhasil dilampirkan!`);
+    }
+
+    function submitTugasFinal() {
+      showAppToast(`Tugas "${selectedTaskFileName}" (${selectedTaskSource}) berhasil dikumpulkan!`);
+      document.getElementById('btn-submit-tugas').innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Terkumpul (${selectedTaskSource})</span>`;
+    }
+
+    // ========================================================
+    // RUANG DISKUSI PER MATA KULIAH
+    // ========================================================
+    const diskusiMessagesByCourse = {
+      "Pengembangan Bahan Ajar": [
+        { sender: "Muhammad Hakiki, S.Pd., M.Pd.", role: "Dosen", time: "08.45", text: "Selamat pagi rekan-rekan mahasiswa. Silakan diskusikan kendala penyusunan e-modul interaktif berbasis model ADDIE di forum ini." },
+        { sender: "Cinta Maulid C. D.", role: "Mahasiswa", time: "08.48", text: "Permisi Pak Hakiki, apakah LKPD digital boleh disisipkan kuis interaktif dan video pembelajaran mikro secara langsung?" },
+        { sender: "Muhammad Hakiki, S.Pd., M.Pd.", role: "Dosen", time: "08.50", text: "Sangat diperbolehkan, justru itu menjadi nilai tambah pada aspek interaktivitas bahan ajar." }
+      ]
+    };
+
+    function renderDiskusiMessages() {
+      const sel = document.getElementById('diskusi-matkul-select');
+      const container = document.getElementById('diskusi-chat-list');
+      if (!sel || !container) return;
+
+      const course = sel.value || "Pengembangan Bahan Ajar";
+      if (!diskusiMessagesByCourse[course]) {
+        diskusiMessagesByCourse[course] = [
+          { sender: "Dosen Pengampu", role: "Dosen", time: "08.00", text: `Selamat datang di forum diskusi mata kuliah ${course}. Silakan ajukan pertanyaan terkait materi Pertemuan 9.` }
+        ];
+      }
+
+      container.innerHTML = '';
+      diskusiMessagesByCourse[course].forEach(msg => {
+        const isMe = (msg.sender === "Anda" || msg.sender === currentUserName);
+        const div = document.createElement('div');
+        div.className = isMe
+          ? "bg-indigo-600 text-white p-3 rounded-2xl rounded-br-sm ml-8 shadow-sm space-y-1"
+          : "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-3 rounded-2xl rounded-bl-sm mr-8 border border-slate-100 dark:border-slate-800 shadow-sm space-y-1";
+
+        div.innerHTML = `
+          <div class="flex justify-between items-center text-[10px]">
+            <span class="font-extrabold ${isMe ? 'text-indigo-200' : (msg.role === 'Dosen' ? 'text-emerald-600' : 'text-indigo-600')}">${msg.sender} • ${msg.role}</span>
+            <span class="${isMe ? 'text-indigo-200' : 'text-slate-400'}">${msg.time}</span>
+          </div>
+          <p class="text-xs leading-relaxed">${msg.text}</p>
+        `;
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendDiskusiMessage() {
+      const input = document.getElementById('diskusi-input');
+      const sel = document.getElementById('diskusi-matkul-select');
+      if (!input || !sel) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const course = sel.value;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')}`;
+
+      if (!diskusiMessagesByCourse[course]) diskusiMessagesByCourse[course] = [];
+      diskusiMessagesByCourse[course].push({
+        sender: currentUserName,
+        role: currentUserRole === 'dosen' ? "Dosen" : "Mahasiswa",
+        time: timeStr,
+        text: text
+      });
+
+      input.value = '';
+      renderDiskusiMessages();
+    }
+
+    // ========================================================
+    // PRETEST & POSTTEST
+    // ========================================================
+    let currentTestType = 'pretest';
+    const testData = {
+      pretest: [
+        { q: "Tahapan pertama dalam model pengembangan bahan ajar ADDIE adalah...", opts: ["Analyze (Analisis)", "Design (Perancangan)", "Develop (Pengembangan)", "Implement (Implementasi)"], ans: 0 },
+        { q: "Bahan ajar yang disusun secara sistematis agar mahasiswa dapat belajar mandiri disebut...", opts: ["Modul Pembelajaran", "Silabus", "Presensi", "Jadwal Kuliah"], ans: 0 },
+        { q: "Komponen yang memuat tujuan pembelajaran, petunjuk belajar, dan evaluasi adalah...", opts: ["Struktur Modul", "Kartu Mahasiswa", "Daftar Pustaka", "Sampul Belakang"], ans: 0 },
+        { q: "Format standar buku digital interaktif yang mendukung multimedia adalah...", opts: ["EPUB / HTML5", "TXT", "CSV", "BAT"], ans: 0 },
+        { q: "Aspek kelayakan isi bahan ajar divalidasi oleh...", opts: ["Ahli Materi", "Teknisi Jaringan", "Petugas Perpustakaan", "Bendahara"], ans: 0 }
+      ],
+      posttest: [
+        { q: "Video pembelajaran mikro yang efektif sebaiknya berdurasi ringkas sekitar...", opts: ["5 - 10 Menit", "90 - 120 Menit", "3 Jam", "10 Detik"], ans: 0 },
+        { q: "LKPD digital berfungsi untuk...", opts: ["Memandu aktivitas dan latihan peserta didik secara interaktif", "Menghapus nilai ujian", "Mengganti sistem operasi", "Mengatur bandwidth router"], ans: 0 },
+        { q: "Tahap Evaluate pada model ADDIE dilakukan untuk...", opts: ["Menilai kualitas dan efektivitas bahan ajar", "Mencetak sampul buku", "Membeli kamera", "Membuat akun email"], ans: 0 },
+        { q: "Prinsip multimedia Mayer menyarankan penggabungan teks dengan...", opts: ["Visual / Narasi yang relevan", "Suara bising latar", "Teks penuh satu layar", "Animasi berlebihan"], ans: 0 },
+        { q: "Uji coba kelompok kecil dilakukan sebelum...", opts: ["Uji lapangan skala luas", "Analisis kebutuhan", "Perumusan CPMK", "Kontrak kuliah"], ans: 0 }
+      ]
+    };
+
+    let currentQ = 0;
+    let userAnswers = [];
+
+    function addDosenSoal() {
+      const type = document.getElementById('dosen-soal-type').value;
+      const qText = document.getElementById('dosen-soal-text').value.trim();
+      const optA = document.getElementById('dosen-opt-a').value.trim();
+      const optB = document.getElementById('dosen-opt-b').value.trim();
+      const optC = document.getElementById('dosen-opt-c').value.trim();
+      const optD = document.getElementById('dosen-opt-d').value.trim();
+
+      if (!qText || !optA || !optB) {
+        showAppToast("Isi pertanyaan dan minimal Opsi A & B!");
+        return;
+      }
+
+      testData[type].push({
+        q: qText,
+        opts: [optA, optB, optC || "Opsi C", optD || "Opsi D"],
+        ans: 0
+      });
+
+      document.getElementById('dosen-soal-text').value = '';
+      document.getElementById('dosen-opt-a').value = '';
+      document.getElementById('dosen-opt-b').value = '';
+      document.getElementById('dosen-opt-c').value = '';
+      document.getElementById('dosen-opt-d').value = '';
+
+      renderDosenSoalList();
+      showAppToast(`Soal baru berhasil ditambahkan ke ${type.toUpperCase()}!`);
+    }
+
+    function renderDosenSoalList() {
+      const container = document.getElementById('dosen-soal-list-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      ['pretest', 'posttest'].forEach(type => {
+        testData[type].forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = "bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-100 dark:border-slate-800 text-xs space-y-1";
+          card.innerHTML = `
+            <div class="flex justify-between items-center">
+              <span class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase ${type==='pretest'?'bg-amber-100 text-amber-700':'bg-emerald-100 text-emerald-700'}">${type} #${idx+1}</span>
+              <span class="text-[10px] text-emerald-600 font-bold">Kunci: ${item.opts[item.ans]}</span>
+            </div>
+            <p class="font-bold text-slate-800 dark:text-slate-100">${item.q}</p>
+          `;
+          container.appendChild(card);
+        });
+      });
+    }
+
+    function openRekapNilaiModal() {
+      document.getElementById('rekap-nilai-modal').classList.remove('hidden');
+    }
+    function closeRekapNilaiModal() {
+      document.getElementById('rekap-nilai-modal').classList.add('hidden');
+    }
+
+    function switchTestType(type) {
+      currentTestType = type;
+      currentQ = 0;
+      userAnswers = [];
+
+      const btnPre = document.getElementById('btn-type-pretest');
+      const btnPost = document.getElementById('btn-type-posttest');
+
+      if (type === 'pretest') {
+        btnPre.className = "py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition";
+        btnPost.className = "py-1.5 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition";
+      } else {
+        btnPost.className = "py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition";
+        btnPre.className = "py-1.5 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition";
+      }
+
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+      document.getElementById('quiz-result-card').classList.add('hidden');
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const list = testData[currentTestType];
+      const item = list[currentQ];
+      document.getElementById('quiz-num').innerText = `Soal ${currentQ + 1} dari ${list.length}`;
+
+      const badge = document.getElementById('quiz-type-badge');
+      badge.innerText = `${currentTestType.toUpperCase()} • P9`;
+      badge.className = currentTestType === 'pretest'
+        ? "text-[10px] px-2 py-0.5 bg-amber-100 text-amber-700 font-bold rounded uppercase"
+        : "text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 font-bold rounded uppercase";
+
+      document.getElementById('quiz-q').innerText = item.q;
+      const opts = document.getElementById('quiz-opts');
+      opts.innerHTML = '';
+
+      item.opts.forEach((opt, i) => {
+        const isSelected = userAnswers[currentQ] === i;
+        const btn = document.createElement('button');
+        btn.className = isSelected
+          ? "w-full text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-xs font-bold text-indigo-700 dark:text-indigo-300 transition"
+          : "w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-xs font-medium text-slate-700 dark:text-slate-300 transition";
+        btn.innerText = opt;
+        btn.onclick = () => {
+          userAnswers[currentQ] = i;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+
+      const nextBtn = document.getElementById('btn-quiz-next');
+      nextBtn.innerText = (currentQ === list.length - 1) ? "Selesai & Lihat Nilai" : "Selanjutnya";
+    }
+
+    function nextQ() {
+      const list = testData[currentTestType];
+      if (currentQ < list.length - 1) {
+        currentQ++;
+        renderQuiz();
+      } else {
+        let correctCount = 0;
+        list.forEach((item, index) => {
+          if (userAnswers[index] === item.ans) correctCount++;
+        });
+        const finalScore = Math.round((correctCount / list.length) * 100);
+
+        document.getElementById('quiz-active-card').classList.add('hidden');
+        document.getElementById('quiz-result-card').classList.remove('hidden');
+        document.getElementById('quiz-finish-badge').innerText = `${currentTestType.toUpperCase()} SELESAI!`;
+        document.getElementById('quiz-score-display').innerText = finalScore;
+        document.getElementById('quiz-score-detail').innerText = `Jawaban Benar: ${correctCount} / ${list.length} Soal`;
+      }
+    }
+
+    function prevQ() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuiz();
+      }
+    }
+
+    // TAB NAVIGATION
+    function switchTab(tab) {
+      const screens = ['home', 'jadwal', 'kuis', 'materi', 'tugas', 'diskusi', 'profil'];
+      screens.forEach(s => {
+        const el = document.getElementById('screen-' + s);
+        if (el) el.classList.add('hidden');
+        const nav = document.getElementById('nav-' + s);
+        if (nav) nav.className = "flex flex-col items-center text-slate-400";
+      });
+
+      const targetScreen = document.getElementById('screen-' + tab);
+      if (targetScreen) targetScreen.classList.remove('hidden');
+
+      const activeNav = document.getElementById('nav-' + tab);
+      if (activeNav) activeNav.className = "flex flex-col items-center text-indigo-600 dark:text-indigo-400 font-bold";
+
+      if (tab === 'home') {
+        renderHomeTodayCourses();
+      }
+      if (tab === 'kuis') {
+        if (currentUserRole === 'dosen') renderDosenSoalList();
+        else switchTestType(currentTestType);
+      }
+      if (tab === 'materi') {
+        renderPertemuanPills();
+        renderMateriList();
+      }
+      if (tab === 'diskusi') {
+        renderDiskusiMessages();
+      }
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    }
+
+    // REAL CAMERA QR PRESENSI
+    let qrStream = null;
+
+    async function openQRModal(title) {
+      document.getElementById('qr-title').innerText = `Scan QR: ${title}`;
+      document.getElementById('qr-modal').classList.remove('hidden');
+
+      const video = document.getElementById('qr-video-feed');
+      const placeholder = document.getElementById('camera-placeholder');
+      const statusText = document.getElementById('qr-camera-status');
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          placeholder.classList.remove('hidden');
+          qrStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+          });
+          video.srcObject = qrStream;
+          placeholder.classList.add('hidden');
+          statusText.innerText = "Kamera aktif! Arahkan ke QR Code Dosen untuk presensi.";
+        } catch (err) {
+          placeholder.classList.remove('hidden');
+          placeholder.innerHTML = `<i class="fa-solid fa-qrcode text-4xl mb-2 text-indigo-400"></i><p class="text-[10px]">Mode Kamera Simulasi Aktif</p>`;
+          statusText.innerText = "Tekan 'Konfirmasi Scan' untuk mencatat presensi pertemuan.";
+        }
+      }
+    }
+
+    function closeQRModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+      if (qrStream) {
+        qrStream.getTracks().forEach(track => track.stop());
+        qrStream = null;
+      }
+    }
+
+    function simulateScanSuccess() {
+      closeQRModal();
+      showAppToast("Presensi Berhasil Tercatat pada Pertemuan 9!");
+    }
+
+    // RIWAYAT KEHADIRAN 16 PERTEMUAN
+    function openHistory16Modal(title) {
+      document.getElementById('history-title').innerText = `Riwayat Presensi: ${title}`;
+      const list = document.getElementById('history-list');
+      list.innerHTML = '';
+
+      for (let i = 1; i <= 16; i++) {
+        let status = "Belum Terlaksana";
+        let badge = "bg-slate-100 dark:bg-slate-800 text-slate-400";
+        if (i <= 9) {
+          status = "Hadir";
+          badge = "bg-emerald-100 text-emerald-700 font-bold";
+        }
+        const row = document.createElement('div');
+        row.className = "flex justify-between items-center p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60";
+        row.innerHTML = `
+          <span class="font-semibold text-slate-700 dark:text-slate-200">Pertemuan Ke-${i}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-md ${badge}">${status}</span>
+        `;
+        list.appendChild(row);
+      }
+      document.getElementById('history-modal').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('history-modal').classList.add('hidden');
+    }
+
+    // INITIAL SETUP
+    populateRoleDropdowns('mahasiswa');
+    renderHomeTodayCourses();
+    const initialDayKey = getActualTodayKey();
+    filterJadwalHari(['senin', 'selasa', 'rabu', 'kamis', 'jumat'].includes(initialDayKey) ? initialDayKey : 'senin');
+    renderPertemuanPills();
+    renderMateriList();
+    renderDiskusiMessages();
+</script>
+</body>
+</html>
