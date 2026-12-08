@@ -56,7 +56,7 @@
         </div>
     </div>
 
-    <!-- 1. LOGIN SCREEN (MAHASISWA & DOSEN) -->
+    <!-- 1. LOGIN SCREEN (MAHASISWA, DOSEN & ADMIN) -->
     <div id="screen-login" class="absolute inset-0 bg-white dark:bg-slate-950 z-40 hidden flex flex-col justify-between p-6 pt-6 overflow-y-auto">
         <div class="flex justify-end">
             <button type="button" onclick="openManualBookModal()" class="px-3 py-1.5 bg-indigo-50 dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 rounded-xl text-[11px] font-bold flex items-center space-x-1.5 border border-indigo-100 dark:border-slate-800">
@@ -75,14 +75,19 @@
                 <p class="text-xs text-slate-500 mt-0.5">Pilih peran dan masuk ke akun aycinLearn</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-                <button type="button" id="role-btn-mahasiswa" onclick="setLoginRole('mahasiswa')" class="py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5">
+            <!-- 3 PILIHAN PERAN: MAHASISWA, DOSEN, ADMIN -->
+            <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <button type="button" id="role-btn-mahasiswa" onclick="setLoginRole('mahasiswa')" class="py-2 rounded-xl text-[11px] font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1">
                     <i class="fa-solid fa-user-graduate"></i>
                     <span>Mahasiswa</span>
                 </button>
-                <button type="button" id="role-btn-dosen" onclick="setLoginRole('dosen')" class="py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5">
+                <button type="button" id="role-btn-dosen" onclick="setLoginRole('dosen')" class="py-2 rounded-xl text-[11px] font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1">
                     <i class="fa-solid fa-chalkboard-user"></i>
                     <span>Dosen</span>
+                </button>
+                <button type="button" id="role-btn-admin" onclick="setLoginRole('admin')" class="py-2 rounded-xl text-[11px] font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin</span>
                 </button>
             </div>
 
@@ -90,30 +95,30 @@
                 <div>
                     <label id="login-email-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Email Mahasiswa / Google</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-regular fa-envelope"></i>
-              </span>
-                        <input type="email" id="login-email" value="25050974180@mhs.unesa.ac.id" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-regular fa-envelope"></i>
+                        </span>
+                        <input type="email" id="login-email" placeholder="Masukkan email" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                     </div>
                 </div>
 
                 <div>
                     <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Kata Sandi</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-solid fa-lock"></i>
-              </span>
-                        <input type="password" id="login-pass" value="cintapti2026" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="login-pass" placeholder="Masukkan kata sandi" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                         <button type="button" onclick="togglePasswordVisibility('login-pass', 'icon-eye-login')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
                             <i id="icon-eye-login" class="fa-regular fa-eye"></i>
                         </button>
                     </div>
                     <div class="flex justify-end mt-1.5">
-                        <button type="button" onclick="showAppToast('Tautan reset kata sandi telah dikirim ke email Anda.')" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Lupa sandi?</button>
+                        <button type="button" onclick="goToForgotPasswordScreen()" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Lupa sandi?</button>
                     </div>
                 </div>
 
-                <button onclick="handleLogin()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
+                <button id="login-submit-btn" onclick="handleLogin()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
                     <span id="login-submit-text">Masuk sebagai Mahasiswa</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
@@ -157,15 +162,16 @@
                     <select id="reg-role" class="w-full mt-1 px-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-semibold focus:outline-none focus:border-indigo-600">
                         <option value="mahasiswa">Mahasiswa</option>
                         <option value="dosen">Dosen</option>
+                        <option value="admin">Admin</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Nama</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-regular fa-user"></i>
-              </span>
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
                         <input type="text" id="reg-name" placeholder="Masukkan nama lengkap" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                     </div>
                 </div>
@@ -173,9 +179,9 @@
                 <div>
                     <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Email</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-regular fa-envelope"></i>
-              </span>
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-regular fa-envelope"></i>
+                        </span>
                         <input type="email" id="reg-email" placeholder="contoh@unesa.ac.id" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                     </div>
                 </div>
@@ -183,9 +189,9 @@
                 <div>
                     <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Kata Sandi</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-solid fa-lock"></i>
-              </span>
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
                         <input type="password" id="reg-pass" placeholder="Buat kata sandi" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                         <button type="button" onclick="togglePasswordVisibility('reg-pass', 'icon-eye-reg1')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
                             <i id="icon-eye-reg1" class="fa-regular fa-eye"></i>
@@ -196,9 +202,9 @@
                 <div>
                     <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Ulangi Kata Sandi</label>
                     <div class="relative mt-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
-                <i class="fa-solid fa-lock"></i>
-              </span>
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
                         <input type="password" id="reg-pass-confirm" placeholder="Ulangi kata sandi" class="w-full pl-9 pr-10 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
                         <button type="button" onclick="togglePasswordVisibility('reg-pass-confirm', 'icon-eye-reg2')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-indigo-600 text-xs">
                             <i id="icon-eye-reg2" class="fa-regular fa-eye"></i>
@@ -218,6 +224,45 @@
                         Sudah punya akun?
                         <button type="button" onclick="backToLoginFromRegister()" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Masuk</button>
                     </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 1C. FORGOT PASSWORD / LUPA KATA SANDI SCREEN -->
+    <div id="screen-forgot-password" class="absolute inset-0 bg-white dark:bg-slate-950 z-40 hidden flex flex-col justify-between p-6 pt-6 overflow-y-auto">
+        <div class="space-y-4 text-center my-auto">
+            <div class="w-16 h-16 mx-auto bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                <i class="fa-solid fa-key text-2xl"></i>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Lupa Kata Sandi</h2>
+                <p class="text-xs text-slate-500 mt-1 px-2 leading-relaxed">Masukkan email akunmu. Kami akan mengirim tautan untuk mengatur ulang kata sandi.</p>
+            </div>
+
+            <div class="space-y-4 pt-2 text-left">
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 dark:text-slate-400">Email</label>
+                    <div class="relative mt-1">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">
+                            <i class="fa-regular fa-envelope"></i>
+                        </span>
+                        <input type="email" id="forgot-email-input" placeholder="nama@email.com" class="w-full pl-9 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white font-medium focus:outline-none focus:border-indigo-600">
+                    </div>
+                </div>
+
+                <div>
+                    <button type="button" onclick="handleSendResetLink()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Kirim Tautan Reset</span>
+                    </button>
+                </div>
+
+                <div class="pt-2 text-center">
+                    <button type="button" onclick="backToLoginFromForgot()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center space-x-1.5">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span>Kembali ke Masuk</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -254,7 +299,7 @@
     <!-- MAIN CONTENT AREA -->
     <div id="main-content" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-5 pb-24">
 
-        <!-- SCREEN 1: MAIN DASHBOARD (BERANDA MAHASISWA & DOSEN) -->
+        <!-- SCREEN 1: MAIN DASHBOARD (BERANDA MAHASISWA, DOSEN & ADMIN) -->
         <div id="screen-home" class="space-y-5">
 
             <!-- HERO CARD MAHASISWA -->
@@ -315,6 +360,35 @@
                 </div>
             </div>
 
+            <!-- HERO CARD ADMIN -->
+            <div id="hero-admin" class="hidden bg-gradient-to-br from-rose-700 via-amber-700 to-slate-900 rounded-2xl p-5 text-white shadow-xl relative overflow-hidden border border-amber-400/30">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="px-2.5 py-1 bg-amber-400/20 text-amber-200 rounded-full text-[10px] font-bold uppercase"><i class="fa-solid fa-shield-halved mr-1"></i> Panel Administrator</span>
+                        <h2 id="home-admin-name" class="text-base font-bold mt-2 leading-snug">Administrator Akademik PTI</h2>
+                        <p class="text-xs text-amber-100/80 font-light mt-0.5">ID Admin: ADM-2026001 • Super Admin LMS</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center font-black text-lg border-2 border-amber-300/60 text-slate-950 shadow-lg flex-shrink-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-amber-200 uppercase font-semibold">Mahasiswa</p>
+                        <p id="admin-stat-mhs" class="text-xs font-bold text-white">195 Aktif</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-amber-200 uppercase font-semibold">Dosen</p>
+                        <p id="admin-stat-dosen" class="text-xs font-bold text-white">7 Pengampu</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-2">
+                        <p class="text-[10px] text-amber-200 uppercase font-semibold">Mata Kuliah</p>
+                        <p id="admin-stat-matkul" class="text-xs font-bold text-emerald-300">10 Matkul</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- QUICK MENU ICONS MAHASISWA -->
             <div id="quick-menu-mahasiswa">
                 <div class="grid grid-cols-4 gap-2.5">
@@ -359,8 +433,30 @@
                 </div>
             </div>
 
-            <!-- JADWAL HARI INI (HANYA HARI AKTIF HARI INI - BERSIH TANPA TOMBOL FILTER HARI) -->
-            <div class="space-y-3">
+            <!-- QUICK MENU ICONS ADMIN -->
+            <div id="quick-menu-admin" class="hidden">
+                <div class="grid grid-cols-4 gap-2.5">
+                    <button onclick="switchTab('tugas')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center mb-1"><i class="fa-solid fa-users-gear"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Kelola User</span>
+                    </button>
+                    <button onclick="switchTab('jadwal')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 flex items-center justify-center mb-1"><i class="fa-solid fa-layer-group"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Mata Kuliah</span>
+                    </button>
+                    <button onclick="switchTab('materi')" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 flex items-center justify-center mb-1"><i class="fa-solid fa-folder-tree"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Arsip Materi</span>
+                    </button>
+                    <button onclick="openAdminBroadcastModal()" class="flex flex-col items-center p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:scale-105 transition shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 flex items-center justify-center mb-1"><i class="fa-solid fa-bullhorn"></i></div>
+                        <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 text-center leading-tight">Pengumuman</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KONTEN BERANDA MAHASISWA & DOSEN: JADWAL HARI INI -->
+            <div id="home-schedule-section" class="space-y-3">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-2">
                         <h3 class="text-sm font-extrabold text-slate-800 dark:text-white tracking-tight">Jadwal Hari Ini</h3>
@@ -373,24 +469,102 @@
                 <div id="home-today-courses-list" class="space-y-3"></div>
             </div>
 
+            <!-- KONTEN BERANDA ADMIN: MONITORING SISTEM & AKTIVITAS TERKINI -->
+            <div id="home-admin-overview" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-slate-800 dark:text-white tracking-tight">Monitoring Sistem LMS</h3>
+                    <span class="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded-full text-[10px] font-bold">Server Normal</span>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-3 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                        <span class="font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-chart-line text-amber-500 mr-1.5"></i> Statistik Aktivitas Hari Ini</span>
+                        <span class="text-[10px] text-slate-400">Semester 2026/2027</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl">
+                            <p class="text-[10px] text-slate-500 font-semibold">Tingkat Presensi Mhs</p>
+                            <p class="text-base font-black text-emerald-600 mt-0.5">94.8%</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl">
+                            <p class="text-[10px] text-slate-500 font-semibold">Modul & Video Aktif</p>
+                            <p class="text-base font-black text-indigo-600 mt-0.5">320 File</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-1">
+                        <p class="text-[10px] font-extrabold text-slate-400 uppercase">Log Aktivitas Terbaru</p>
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-start space-x-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white text-[11px]">Muhammad Hakiki, M.Pd. membuka QR Presensi P9</p>
+                                <p class="text-[10px] text-slate-400">Pengembangan Bahan Ajar • Baru saja</p>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-start space-x-2.5">
+                            <i class="fa-solid fa-file-arrow-up text-indigo-500 mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white text-[11px]">36 Mahasiswa mengumpulkan Tugas 3 LKPD Digital</p>
+                                <p class="text-[10px] text-slate-400">Kelas 2025E • 12 menit lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <!-- SCREEN 2: JADWAL LENGKAP (SENIN - JUMAT) -->
+        <!-- SCREEN 2: JADWAL LENGKAP (SENIN - JUMAT) / KELOLA MATKUL (ADMIN) -->
         <div id="screen-jadwal" class="hidden space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 id="jadwal-page-title" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Jadwal Kuliah Mahasiswa</h3>
-                <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-full">Senin - Jumat</span>
+            <!-- VIEW JADWAL MAHASISWA & DOSEN -->
+            <div id="jadwal-regular-view" class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 id="jadwal-page-title" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Jadwal Kuliah Mahasiswa</h3>
+                    <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-full">Senin - Jumat</span>
+                </div>
+
+                <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
+                    <button onclick="filterJadwalHari('senin')" id="btn-hari-senin" class="hari-filter-btn px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white flex-shrink-0 transition">Senin</button>
+                    <button onclick="filterJadwalHari('selasa')" id="btn-hari-selasa" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Selasa</button>
+                    <button onclick="filterJadwalHari('rabu')" id="btn-hari-rabu" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Rabu</button>
+                    <button onclick="filterJadwalHari('kamis')" id="btn-hari-kamis" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Kamis</button>
+                    <button onclick="filterJadwalHari('jumat')" id="btn-hari-jumat" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Jumat</button>
+                </div>
+
+                <div id="jadwal-list-container" class="space-y-3"></div>
             </div>
 
-            <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
-                <button onclick="filterJadwalHari('senin')" id="btn-hari-senin" class="hari-filter-btn px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white flex-shrink-0 transition">Senin</button>
-                <button onclick="filterJadwalHari('selasa')" id="btn-hari-selasa" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Selasa</button>
-                <button onclick="filterJadwalHari('rabu')" id="btn-hari-rabu" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Rabu</button>
-                <button onclick="filterJadwalHari('kamis')" id="btn-hari-kamis" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Kamis</button>
-                <button onclick="filterJadwalHari('jumat')" id="btn-hari-jumat" class="hari-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex-shrink-0 transition">Jumat</button>
-            </div>
+            <!-- VIEW KELOLA MATA KULIAH (KHUSUS ADMIN) -->
+            <div id="jadwal-admin-view" class="hidden space-y-3">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold text-amber-600 uppercase">Master Data Akademik</span>
+                            <h3 class="text-xs font-bold text-slate-800 dark:text-white">Tambah Mata Kuliah Baru</h3>
+                        </div>
+                        <span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-[10px] font-bold">Prodi S1 PTI</span>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <input type="text" id="admin-new-mk-name" placeholder="Nama Mata Kuliah (misal: Kecerdasan Buatan)" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="admin-new-mk-dosen" placeholder="Nama Dosen Pengampu" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                            <select id="admin-new-mk-sks" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+                                <option value="2 SKS">2 SKS</option>
+                                <option value="3 SKS">3 SKS</option>
+                                <option value="4 SKS">4 SKS</option>
+                            </select>
+                        </div>
+                        <button onclick="adminAddCourse()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Simpan Mata Kuliah
+                        </button>
+                    </div>
+                </div>
 
-            <div id="jadwal-list-container" class="space-y-3"></div>
+                <div class="flex items-center justify-between px-1">
+                    <h4 class="text-[11px] font-extrabold text-slate-500 uppercase">Daftar Mata Kuliah Terdaftar</h4>
+                    <span id="admin-total-mk-badge" class="text-[10px] font-bold text-indigo-600">10 Matkul</span>
+                </div>
+                <div id="admin-courses-list" class="space-y-2.5"></div>
+            </div>
         </div>
 
         <!-- SCREEN 3: PRETEST & POSTTEST -->
@@ -525,7 +699,7 @@
             <div id="materi-items-container" class="space-y-3"></div>
         </div>
 
-        <!-- SCREEN 5: TUGAS -->
+        <!-- SCREEN 5: TUGAS (MAHASISWA/DOSEN) / KELOLA USER (ADMIN) -->
         <div id="screen-tugas" class="hidden space-y-3">
             <div id="tugas-mahasiswa-view" class="space-y-3">
                 <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Daftar Tugas Kuliah</h3>
@@ -593,6 +767,37 @@
                     </div>
                 </div>
             </div>
+
+            <!-- VIEW MANAJEMEN USER (KHUSUS ADMIN) -->
+            <div id="tugas-admin-view" class="hidden space-y-3">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold text-amber-600 uppercase">Administrasi Akun</span>
+                            <h3 class="text-xs font-bold text-slate-800 dark:text-white">Tambah Pengguna Baru (Mhs / Dosen)</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="admin-new-user-role" class="px-2.5 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+                                <option value="Mahasiswa">Role: Mahasiswa</option>
+                                <option value="Dosen">Role: Dosen</option>
+                            </select>
+                            <input type="text" id="admin-new-user-id" placeholder="NIM / NIP" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                        </div>
+                        <input type="text" id="admin-new-user-name" placeholder="Nama Lengkap Pengguna" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                        <button onclick="adminAddUser()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl transition">
+                            <i class="fa-solid fa-user-plus mr-1"></i> Daftarkan Akun Pengguna
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between px-1">
+                    <h4 class="text-[11px] font-extrabold text-slate-500 uppercase">Daftar Akun Pengguna Aktif</h4>
+                    <span id="admin-user-count" class="text-[10px] font-bold text-emerald-600">6 Akun Utama</span>
+                </div>
+                <div id="admin-users-list" class="space-y-2"></div>
+            </div>
         </div>
 
         <!-- SCREEN 6: RUANG DISKUSI -->
@@ -615,9 +820,9 @@
             </div>
         </div>
 
-        <!-- SCREEN 7: PROFIL MAHASISWA / DOSEN -->
+        <!-- SCREEN 7: PROFIL MAHASISWA / DOSEN / ADMIN -->
         <div id="screen-profil" class="hidden space-y-4">
-            <div class="relative bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20">
+            <div id="profil-id-card" class="relative bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20">
                 <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl"></div>
                 <div class="flex justify-between items-start mb-4">
                     <div class="flex items-center space-x-2">
@@ -706,7 +911,7 @@
             <span class="text-[9px] font-bold mt-0.5">Beranda</span>
         </button>
         <button onclick="switchTab('jadwal')" id="nav-jadwal" class="flex flex-col items-center text-slate-400">
-            <i class="fa-regular fa-calendar text-base"></i>
+            <i id="nav-jadwal-icon" class="fa-regular fa-calendar text-base"></i>
             <span id="nav-jadwal-label" class="text-[9px] font-medium mt-0.5">Jadwal</span>
         </button>
         <button onclick="switchTab('materi')" id="nav-materi" class="flex flex-col items-center text-slate-400">
@@ -725,6 +930,21 @@
             <i class="fa-regular fa-user text-base"></i>
             <span class="text-[9px] font-medium mt-0.5">Profil</span>
         </button>
+    </div>
+
+    <!-- MODAL ADMIN: KIRIM PENGUMUMAN GLOBAL -->
+    <div id="admin-broadcast-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase"><i class="fa-solid fa-bullhorn text-rose-500 mr-1.5"></i> Pengumuman Global LMS</h3>
+                <button onclick="closeAdminBroadcastModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-2 text-xs">
+                <input type="text" id="admin-bc-title" placeholder="Judul Pengumuman" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white">
+                <textarea id="admin-bc-msg" rows="3" placeholder="Tulis isi pengumuman untuk seluruh Mahasiswa & Dosen..." class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-white"></textarea>
+            </div>
+            <button onclick="sendAdminBroadcast()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition">Kirim ke Semua Pengguna</button>
+        </div>
     </div>
 
     <!-- MODAL DOSEN: TAMPILKAN QR PRESENSI KELAS -->
@@ -815,7 +1035,7 @@
         </div>
     </div>
 
-    <!-- MODAL 1: GOOGLE ACCOUNT PICKER -->
+    <!-- MODAL 1: GOOGLE ACCOUNT PICKER (MAHASISWA, DOSEN, ADMIN) -->
     <div id="google-picker-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-4 border border-slate-100 dark:border-slate-800 shadow-2xl">
             <div class="text-center">
@@ -838,6 +1058,14 @@
                     <div class="flex-1 min-w-0">
                         <p class="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">Muhammad Hakiki, M.Pd. (Dosen)</p>
                         <p class="text-[10px] text-slate-500 truncate">muhammadhakiki@unesa.ac.id</p>
+                    </div>
+                </button>
+
+                <button onclick="selectGoogleAccount('admin@unesa.ac.id', 'admin')" class="w-full p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center space-x-3 transition">
+                    <div class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">Administrator Sistem (Admin)</p>
+                        <p class="text-[10px] text-slate-500 truncate">admin@unesa.ac.id</p>
                     </div>
                 </button>
             </div>
@@ -868,8 +1096,8 @@
                 <p id="zoom-dosen-name" class="font-bold text-sm">Muhammad Hakiki, S.Pd., M.Pd.</p>
                 <p class="text-xs text-indigo-300">Dosen Pengampu Mata Kuliah</p>
                 <span class="text-[10px] px-2.5 py-0.5 bg-blue-500/30 text-blue-300 rounded-full mt-2 flex items-center">
-            <i class="fa-solid fa-microphone text-[9px] mr-1.5 animate-pulse"></i> Speaking: Sesi Perkuliahan Pertemuan 9
-          </span>
+                    <i class="fa-solid fa-microphone text-[9px] mr-1.5 animate-pulse"></i> Speaking: Sesi Perkuliahan Pertemuan 9
+                </span>
             </div>
 
             <div class="absolute bottom-3 right-3 w-24 h-32 bg-slate-800 border-2 border-slate-700 rounded-xl overflow-hidden shadow-2xl flex flex-col items-center justify-center">
@@ -949,7 +1177,7 @@
         </div>
     </div>
 
-    <!-- MODAL 6: TAMBAH / UPLOAD MATERI (KHUSUS DOSEN) -->
+    <!-- MODAL 6: TAMBAH / UPLOAD MATERI (KHUSUS DOSEN & ADMIN) -->
     <div id="add-materi-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-xs space-y-3 border border-slate-100 dark:border-slate-800 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
@@ -1130,6 +1358,29 @@
       "Pengembangan Bahan Ajar"
     ];
 
+    // DATA MASTER ADMIN (USER & MATA KULIAH)
+    const adminUsersData = [
+      { id: "25050974180", nama: "Cinta Maulid Candra Diningrat", role: "Mahasiswa", status: "Aktif" },
+      { id: "25050974181", nama: "Ahmad Fauzan", role: "Mahasiswa", status: "Aktif" },
+      { id: "25050974182", nama: "Nadia Putri Rahmawati", role: "Mahasiswa", status: "Aktif" },
+      { id: "199008172019031012", nama: "Muhammad Hakiki, S.Pd., M.Pd.", role: "Dosen", status: "Aktif" },
+      { id: "198504122015041001", nama: "Eko Hariadi, M.Pd.", role: "Dosen", status: "Aktif" },
+      { id: "198811052018031004", nama: "Rizki Basatha, M.Kom.", role: "Dosen", status: "Aktif" }
+    ];
+
+    const adminCoursesData = [
+      { nama: "Evaluasi Belajar dan Pembelajaran", dosen: "Eko Hariadi", sks: "2 SKS", hari: "Senin" },
+      { nama: "Struktur Data", dosen: "Ramadhan Cakra", sks: "3 SKS", hari: "Senin" },
+      { nama: "Statistika", dosen: "Yeni Anistyasari", sks: "2 SKS", hari: "Senin" },
+      { nama: "Jaringan Komputer", dosen: "Mohammad Wildan Habibi", sks: "3 SKS", hari: "Selasa" },
+      { nama: "Grafika Komputer", dosen: "Bambang Sujatmiko", sks: "2 SKS", hari: "Selasa" },
+      { nama: "Interaksi Manusia dan Komputer", dosen: "Atan Pramana", sks: "2 SKS", hari: "Selasa" },
+      { nama: "Pemrograman Visual", dosen: "Ramadhan Cakra", sks: "3 SKS", hari: "Kamis" },
+      { nama: "Matematika Diskrit", dosen: "Yeni Anistyasari", sks: "2 SKS", hari: "Kamis" },
+      { nama: "Pengembangan Bahan Ajar", dosen: "Muhammad Hakiki, S.Pd., M.Pd.", sks: "2 SKS", hari: "Kamis" },
+      { nama: "Pemrograman Mobile", dosen: "Rizki Basatha", sks: "3 SKS", hari: "Jumat" }
+    ];
+
     function showAppToast(msg) {
       const toast = document.getElementById('app-toast');
       const toastMsg = document.getElementById('toast-msg');
@@ -1186,9 +1437,10 @@
     }
 
     // ========================================================
-    // RENDER JADWAL HARI INI SAJA DI BERANDA (SESUAI REFERENSI)
+    // RENDER JADWAL HARI INI SAJA DI BERANDA
     // ========================================================
     function renderHomeTodayCourses() {
+      if (currentUserRole === 'admin') return;
       const todayKey = getActualTodayKey();
       const dayPill = document.getElementById('home-today-day-pill');
       const container = document.getElementById('home-today-courses-list');
@@ -1317,27 +1569,44 @@
       });
     }
 
-    // ROLE SWITCHER & LOGIN LOGIC
+    // ROLE SWITCHER & LOGIN LOGIC (MAHASISWA, DOSEN, ADMIN)
     function setLoginRole(role) {
       currentUserRole = role;
       const btnMhs = document.getElementById('role-btn-mahasiswa');
       const btnDosen = document.getElementById('role-btn-dosen');
+      const btnAdmin = document.getElementById('role-btn-admin');
       const emailInput = document.getElementById('login-email');
+      const passInput = document.getElementById('login-pass');
       const emailLabel = document.getElementById('login-email-label');
       const submitText = document.getElementById('login-submit-text');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      const inactiveClass = "py-2 rounded-xl text-[11px] font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1";
+      btnMhs.className = inactiveClass;
+      btnDosen.className = inactiveClass;
+      btnAdmin.className = inactiveClass;
 
       if (role === 'mahasiswa') {
-        btnMhs.className = "py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5";
-        btnDosen.className = "py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5";
+        btnMhs.className = "py-2 rounded-xl text-[11px] font-bold bg-indigo-600 text-white shadow-sm transition flex items-center justify-center space-x-1";
         emailLabel.innerText = "Email Mahasiswa / Google";
-        emailInput.value = "25050974180@mhs.unesa.ac.id";
+        emailInput.value = "";
+        passInput.value = "";
         submitText.innerText = "Masuk sebagai Mahasiswa";
-      } else {
-        btnDosen.className = "py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition flex items-center justify-center space-x-1.5";
-        btnMhs.className = "py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition flex items-center justify-center space-x-1.5";
+        submitBtn.className = "w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2";
+      } else if (role === 'dosen') {
+        btnDosen.className = "py-2 rounded-xl text-[11px] font-bold bg-emerald-600 text-white shadow-sm transition flex items-center justify-center space-x-1";
         emailLabel.innerText = "Email Dosen / NIP";
-        emailInput.value = "muhammadhakiki@unesa.ac.id";
+        emailInput.value = "";
+        passInput.value = "";
         submitText.innerText = "Masuk sebagai Dosen";
+        submitBtn.className = "w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-600/30 hover:opacity-95 transition flex items-center justify-center space-x-2";
+      } else {
+        btnAdmin.className = "py-2 rounded-xl text-[11px] font-bold bg-amber-500 text-slate-950 shadow-sm transition flex items-center justify-center space-x-1";
+        emailLabel.innerText = "Email Administrator / ID Admin";
+        emailInput.value = "";
+        passInput.value = "";
+        submitText.innerText = "Masuk sebagai Admin";
+        submitBtn.className = "w-full py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-amber-500/30 hover:opacity-95 transition flex items-center justify-center space-x-2";
       }
     }
 
@@ -1375,38 +1644,104 @@
 
       const heroMhs = document.getElementById('hero-mahasiswa');
       const heroDosen = document.getElementById('hero-dosen');
+      const heroAdmin = document.getElementById('hero-admin');
+
       const qMenuMhs = document.getElementById('quick-menu-mahasiswa');
       const qMenuDosen = document.getElementById('quick-menu-dosen');
+      const qMenuAdmin = document.getElementById('quick-menu-admin');
+
+      const homeSchedSection = document.getElementById('home-schedule-section');
+      const homeAdminOverview = document.getElementById('home-admin-overview');
+
+      const jadwalRegularView = document.getElementById('jadwal-regular-view');
+      const jadwalAdminView = document.getElementById('jadwal-admin-view');
+
       const headerPill = document.getElementById('header-role-pill');
       const btnAddMatInline = document.getElementById('btn-dosen-add-materi-inline');
 
       const kuisMhsView = document.getElementById('kuis-mahasiswa-view');
       const kuisDosenView = document.getElementById('kuis-dosen-view');
+
       const tugasMhsView = document.getElementById('tugas-mahasiswa-view');
       const tugasDosenView = document.getElementById('tugas-dosen-view');
+      const tugasAdminView = document.getElementById('tugas-admin-view');
 
-      if (role === 'dosen') {
-        currentUserName = customName || 'Muhammad Hakiki, S.Pd., M.Pd.';
-        heroMhs.classList.add('hidden');
-        heroDosen.classList.remove('hidden');
-        qMenuMhs.classList.add('hidden');
-        qMenuDosen.classList.remove('hidden');
+      const profilCard = document.getElementById('profil-id-card');
+
+      heroMhs.classList.add('hidden');
+      heroDosen.classList.add('hidden');
+      heroAdmin.classList.add('hidden');
+      qMenuMhs.classList.add('hidden');
+      qMenuDosen.classList.add('hidden');
+      qMenuAdmin.classList.add('hidden');
+      homeSchedSection.classList.add('hidden');
+      homeAdminOverview.classList.add('hidden');
+      jadwalRegularView.classList.add('hidden');
+      jadwalAdminView.classList.add('hidden');
+      btnAddMatInline.classList.add('hidden');
+      kuisMhsView.classList.add('hidden');
+      kuisDosenView.classList.add('hidden');
+      tugasMhsView.classList.add('hidden');
+      tugasDosenView.classList.add('hidden');
+      tugasAdminView.classList.add('hidden');
+
+      if (role === 'admin') {
+        currentUserName = customName || 'Administrator Akademik PTI';
+        heroAdmin.classList.remove('hidden');
+        qMenuAdmin.classList.remove('hidden');
+        homeAdminOverview.classList.remove('hidden');
+        jadwalAdminView.classList.remove('hidden');
+        tugasAdminView.classList.remove('hidden');
         btnAddMatInline.classList.remove('hidden');
 
-        kuisMhsView.classList.add('hidden');
+        headerPill.innerText = 'ADMIN';
+        headerPill.className = "px-1.5 py-0.5 bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded text-[9px] font-extrabold uppercase";
+
+        document.getElementById('nav-jadwal-icon').className = "fa-solid fa-layer-group text-base";
+        document.getElementById('nav-jadwal-label').innerText = 'Matkul';
+        document.getElementById('nav-materi-label').innerText = 'Arsip';
+        document.getElementById('nav-tugas-icon').className = "fa-solid fa-users-gear text-base";
+        document.getElementById('nav-tugas-label').innerText = 'Kelola User';
+        document.getElementById('materi-filter-label').innerText = 'Moderasi Materi & Pertemuan';
+
+        profilCard.className = "relative bg-gradient-to-br from-amber-600 via-orange-700 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20";
+        document.getElementById('profil-manual-btn-text').innerText = 'Buka Manual Book Admin';
+        document.getElementById('home-admin-name').innerText = currentUserName;
+        document.getElementById('card-id-label').innerText = 'KARTU ADMINISTRATOR SISTEM';
+        document.getElementById('card-badge-1').innerText = 'SUPER ADMIN';
+        document.getElementById('card-avatar-fallback').innerText = 'AD';
+        document.getElementById('card-student-name').innerText = currentUserName;
+        document.getElementById('card-id-number').innerText = 'ID: ADM-2026001';
+        document.getElementById('card-role-sub').innerText = 'Administrator • S1 PTI UNESA';
+        document.getElementById('profil-id-label').innerText = 'ID Admin';
+        document.getElementById('profil-id-val').innerText = 'ADM-2026001';
+        document.getElementById('profil-role-val').innerText = 'Administrator LMS';
+        document.getElementById('profil-email-text').innerText = customEmail || 'admin@unesa.ac.id';
+
+        renderAdminUsersList();
+        renderAdminCoursesList();
+      } else if (role === 'dosen') {
+        currentUserName = customName || 'Muhammad Hakiki, S.Pd., M.Pd.';
+        heroDosen.classList.remove('hidden');
+        qMenuDosen.classList.remove('hidden');
+        homeSchedSection.classList.remove('hidden');
+        jadwalRegularView.classList.remove('hidden');
+        btnAddMatInline.classList.remove('hidden');
         kuisDosenView.classList.remove('hidden');
-        tugasMhsView.classList.add('hidden');
         tugasDosenView.classList.remove('hidden');
 
         headerPill.innerText = 'DOSEN';
         headerPill.className = "px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded text-[9px] font-extrabold uppercase";
 
+        document.getElementById('nav-jadwal-icon').className = "fa-regular fa-calendar text-base";
         document.getElementById('jadwal-page-title').innerText = 'Jadwal Mengajar Dosen (Senin - Jumat)';
         document.getElementById('nav-jadwal-label').innerText = 'Jadwal Ajar';
         document.getElementById('nav-materi-label').innerText = 'Upload';
+        document.getElementById('nav-tugas-icon').className = "fa-solid fa-list-check text-base";
         document.getElementById('nav-tugas-label').innerText = 'Rekap Tugas';
         document.getElementById('materi-filter-label').innerText = 'Kelola Materi & Pertemuan';
 
+        profilCard.className = "relative bg-gradient-to-br from-emerald-700 via-teal-800 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20";
         document.getElementById('profil-manual-btn-text').innerText = 'Buka Manual Book Dosen';
         document.getElementById('home-dosen-name').innerText = currentUserName;
         document.getElementById('card-id-label').innerText = 'KARTU IDENTITAS DOSEN';
@@ -1424,25 +1759,24 @@
       } else {
         currentUserName = customName || 'CINTA MAULID CANDRA DININGRAT';
         heroMhs.classList.remove('hidden');
-        heroDosen.classList.add('hidden');
         qMenuMhs.classList.remove('hidden');
-        qMenuDosen.classList.add('hidden');
-        btnAddMatInline.classList.add('hidden');
-
+        homeSchedSection.classList.remove('hidden');
+        jadwalRegularView.classList.remove('hidden');
         kuisMhsView.classList.remove('hidden');
-        kuisDosenView.classList.add('hidden');
         tugasMhsView.classList.remove('hidden');
-        tugasDosenView.classList.add('hidden');
 
         headerPill.innerText = 'MHS';
         headerPill.className = "px-1.5 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded text-[9px] font-extrabold uppercase";
 
+        document.getElementById('nav-jadwal-icon').className = "fa-regular fa-calendar text-base";
         document.getElementById('jadwal-page-title').innerText = 'Jadwal Kuliah Mahasiswa';
         document.getElementById('nav-jadwal-label').innerText = 'Jadwal';
         document.getElementById('nav-materi-label').innerText = 'Materi';
+        document.getElementById('nav-tugas-icon').className = "fa-solid fa-list-check text-base";
         document.getElementById('nav-tugas-label').innerText = 'Tugas';
         document.getElementById('materi-filter-label').innerText = 'Pilih Mata Kuliah & Pertemuan';
 
+        profilCard.className = "relative bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden border border-white/20";
         document.getElementById('profil-manual-btn-text').innerText = 'Buka Manual Book Mahasiswa';
         document.getElementById('home-student-name').innerText = currentUserName;
         document.getElementById('home-avatar-fallback').innerText = currentUserName.charAt(0).toUpperCase();
@@ -1466,6 +1800,129 @@
       renderMateriList();
     }
 
+    // ========================================================
+    // FUNGSI MANAJEMEN ADMIN (USER, MATKUL, PENGUMUMAN)
+    // ========================================================
+    function renderAdminUsersList() {
+      const container = document.getElementById('admin-users-list');
+      const countBadge = document.getElementById('admin-user-count');
+      if (!container) return;
+      container.innerHTML = '';
+      if (countBadge) countBadge.innerText = `${adminUsersData.length} Akun Terdaftar`;
+
+      adminUsersData.forEach((u, idx) => {
+        const isDosen = u.role === 'Dosen';
+        const isActive = u.status === 'Aktif';
+        const div = document.createElement('div');
+        div.className = "bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center justify-between text-xs";
+        div.innerHTML = `
+          <div class="min-w-0 pr-2">
+            <div class="flex items-center space-x-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${isDosen ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">${u.role}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">${u.id}</span>
+            </div>
+            <p class="font-bold text-slate-800 dark:text-white truncate mt-1">${u.nama}</p>
+          </div>
+          <button onclick="toggleAdminUserStatus(${idx})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold flex-shrink-0 transition ${isActive ? 'bg-emerald-600 text-white' : 'bg-rose-100 text-rose-600'}">
+            ${u.status}
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleAdminUserStatus(idx) {
+      adminUsersData[idx].status = adminUsersData[idx].status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+      renderAdminUsersList();
+      showAppToast(`Status akun ${adminUsersData[idx].nama} diubah menjadi ${adminUsersData[idx].status}.`);
+    }
+
+    function adminAddUser() {
+      const role = document.getElementById('admin-new-user-role').value;
+      const id = document.getElementById('admin-new-user-id').value.trim();
+      const nama = document.getElementById('admin-new-user-name').value.trim();
+      if (!id || !nama) {
+        showAppToast("Harap isi NIM/NIP dan Nama Lengkap pengguna!");
+        return;
+      }
+      adminUsersData.unshift({ id, nama, role, status: "Aktif" });
+      document.getElementById('admin-new-user-id').value = '';
+      document.getElementById('admin-new-user-name').value = '';
+      renderAdminUsersList();
+      showAppToast(`Akun ${role} "${nama}" berhasil ditambahkan!`);
+    }
+
+    function renderAdminCoursesList() {
+      const container = document.getElementById('admin-courses-list');
+      const badge = document.getElementById('admin-total-mk-badge');
+      const statMk = document.getElementById('admin-stat-matkul');
+      if (!container) return;
+      container.innerHTML = '';
+      if (badge) badge.innerText = `${adminCoursesData.length} Matkul`;
+      if (statMk) statMk.innerText = `${adminCoursesData.length} Matkul`;
+
+      adminCoursesData.forEach((mk, idx) => {
+        const div = document.createElement('div');
+        div.className = "bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center justify-between text-xs";
+        div.innerHTML = `
+          <div class="min-w-0 pr-2">
+            <div class="flex items-center space-x-1.5">
+              <span class="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 rounded text-[9px] font-bold">${mk.sks}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">Hari ${mk.hari}</span>
+            </div>
+            <h4 class="font-bold text-slate-800 dark:text-white mt-1 truncate">${mk.nama}</h4>
+            <p class="text-[10px] text-slate-500 mt-0.5"><i class="fa-solid fa-user-tie text-amber-500 mr-1"></i>${mk.dosen}</p>
+          </div>
+          <button onclick="adminDeleteCourse(${idx})" title="Hapus Mata Kuliah" class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-500 hover:bg-rose-100 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-trash-can text-xs"></i>
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function adminAddCourse() {
+      const nama = document.getElementById('admin-new-mk-name').value.trim();
+      const dosen = document.getElementById('admin-new-mk-dosen').value.trim();
+      const sks = document.getElementById('admin-new-mk-sks').value;
+      if (!nama || !dosen) {
+        showAppToast("Harap isi Nama Mata Kuliah dan Dosen Pengampu!");
+        return;
+      }
+      adminCoursesData.unshift({ nama, dosen, sks, hari: "Rabu" });
+      allTenCourses.push(nama);
+      document.getElementById('admin-new-mk-name').value = '';
+      document.getElementById('admin-new-mk-dosen').value = '';
+      renderAdminCoursesList();
+      populateRoleDropdowns('admin');
+      showAppToast(`Mata kuliah "${nama}" berhasil ditambahkan!`);
+    }
+
+    function adminDeleteCourse(idx) {
+      const removed = adminCoursesData.splice(idx, 1);
+      renderAdminCoursesList();
+      if (removed[0]) showAppToast(`Mata kuliah "${removed[0].nama}" dihapus.`);
+    }
+
+    function openAdminBroadcastModal() {
+      document.getElementById('admin-broadcast-modal').classList.remove('hidden');
+    }
+    function closeAdminBroadcastModal() {
+      document.getElementById('admin-broadcast-modal').classList.add('hidden');
+    }
+    function sendAdminBroadcast() {
+      const title = document.getElementById('admin-bc-title').value.trim();
+      const msg = document.getElementById('admin-bc-msg').value.trim();
+      if (!title || !msg) {
+        showAppToast("Harap isi judul dan pesan pengumuman!");
+        return;
+      }
+      document.getElementById('admin-bc-title').value = '';
+      document.getElementById('admin-bc-msg').value = '';
+      closeAdminBroadcastModal();
+      showAppToast(`Pengumuman "${title}" terkirim ke seluruh Mahasiswa & Dosen!`);
+    }
+
     function goToLoginScreen() {
       document.getElementById('screen-splash').classList.add('hidden');
       document.getElementById('screen-register').classList.add('hidden');
@@ -1481,7 +1938,28 @@
       document.getElementById('screen-register').classList.add('hidden');
       document.getElementById('screen-login').classList.remove('hidden');
     }
+function goToForgotPasswordScreen() {
+  document.getElementById('screen-login').classList.add('hidden');
+  document.getElementById('forgot-email-input').value = '';
+  document.getElementById('screen-forgot-password').classList.remove('hidden');
+}
 
+function backToLoginFromForgot() {
+  document.getElementById('screen-forgot-password').classList.add('hidden');
+  document.getElementById('screen-login').classList.remove('hidden');
+}
+
+function handleSendResetLink() {
+  const email = document.getElementById('forgot-email-input').value.trim();
+  if (!email) {
+    showAppToast("Harap masukkan email akunmu terlebih dahulu!");
+    return;
+  }
+  showAppToast(`Tautan pengaturan ulang kata sandi telah dikirim ke ${email}`);
+  setTimeout(() => {
+    backToLoginFromForgot();
+  }, 1500);
+}
     function handleRegister() {
       const role = document.getElementById('reg-role').value;
       const name = document.getElementById('reg-name').value.trim();
@@ -1500,7 +1978,8 @@
 
       applyRoleUI(role, name, email);
       document.getElementById('screen-register').classList.add('hidden');
-      showAppToast(`Akun ${role === 'dosen' ? 'Dosen' : 'Mahasiswa'} berhasil dibuat!`);
+      const roleLabel = role === 'admin' ? 'Admin' : (role === 'dosen' ? 'Dosen' : 'Mahasiswa');
+      showAppToast(`Akun ${roleLabel} berhasil dibuat!`);
     }
 
     function handleLogin() {
@@ -1512,7 +1991,8 @@
       }
       applyRoleUI(currentUserRole, null, email);
       document.getElementById('screen-login').classList.add('hidden');
-      showAppToast(`Selamat datang (${currentUserRole === 'dosen' ? 'Dosen' : 'Mahasiswa'})!`);
+      const roleLabel = currentUserRole === 'admin' ? 'Admin' : (currentUserRole === 'dosen' ? 'Dosen' : 'Mahasiswa');
+      showAppToast(`Selamat datang (${roleLabel})!`);
     }
 
     function openGooglePickerModal() {
@@ -1526,7 +2006,8 @@
       closeGooglePickerModal();
       applyRoleUI(role, null, email);
       document.getElementById('screen-login').classList.add('hidden');
-      showAppToast(`Login Google (${role === 'dosen' ? 'Dosen' : 'Mahasiswa'}) berhasil!`);
+      const roleLabel = role === 'admin' ? 'Admin' : (role === 'dosen' ? 'Dosen' : 'Mahasiswa');
+      showAppToast(`Login Google (${roleLabel}) berhasil!`);
     }
 
     function handleLogout() {
@@ -1535,12 +2016,32 @@
       showAppToast("Anda telah keluar dari akun.");
     }
 
-    // MANUAL BOOK DINAMIS
+    // MANUAL BOOK DINAMIS (MAHASISWA, DOSEN, ADMIN)
     function openManualBookModal() {
       const header = document.getElementById('manual-modal-header');
       const content = document.getElementById('manual-modal-content');
 
-      if (currentUserRole === 'dosen') {
+      if (currentUserRole === 'admin') {
+        header.innerText = "Manual Book Administrator";
+        content.innerHTML = `
+          <div class="bg-amber-500 text-slate-950 p-3.5 rounded-2xl shadow">
+            <h4 class="font-extrabold text-sm">Panduan Admin • aycinLearn LMS</h4>
+            <p class="text-[11px] font-semibold mt-0.5">Manajemen Akun Pengguna, Mata Kuliah & Monitoring Sistem</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">1. Monitoring Statistik & Pengumuman Global</h5>
+            <p class="text-[11px]">Melalui <b>Beranda Admin</b>, pantau statistik mahasiswa aktif, tingkat presensi harian, serta kirimkan <b>Pengumuman Global</b> ke seluruh pengguna.</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">2. Kelola Akun Mahasiswa & Dosen</h5>
+            <p class="text-[11px]">Buka tab <b>Kelola User</b> di bilah bawah untuk mendaftarkan akun baru atau mengubah status akun (Aktif / Nonaktif).</p>
+          </div>
+          <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-800 dark:text-white">3. Kelola Master Mata Kuliah & Arsip Materi</h5>
+            <p class="text-[11px]">Buka tab <b>Matkul</b> untuk menambah atau menghapus daftar mata kuliah prodi, serta tab <b>Arsip</b> untuk memeriksa materi pertemuan 1–16.</p>
+          </div>
+        `;
+      } else if (currentUserRole === 'dosen') {
         header.innerText = "Manual Book Dosen Pengampu";
         content.innerHTML = `
           <div class="bg-emerald-600 text-white p-3.5 rounded-2xl shadow">
@@ -1587,10 +2088,15 @@
       document.getElementById('manual-book-modal').classList.add('hidden');
     }
     function downloadManualBookFile() {
-      const title = currentUserRole === 'dosen' ? "Manual_Book_Dosen_aycinLearn.txt" : "Manual_Book_Mahasiswa_aycinLearn.txt";
-      const text = currentUserRole === 'dosen'
-        ? "MANUAL BOOK DOSEN - AYCINLEARN LMS\nDosen: Muhammad Hakiki, S.Pd., M.Pd.\nMata Kuliah: Pengembangan Bahan Ajar\n1. Jadwal Mengajar Hari Ini & Senin - Jumat\n2. QR Presensi & Daftar Hadir Mahasiswa\n3. Upload Materi PDF, Video MP4 & Link YouTube\n4. Buat Soal Pretest/Posttest & Penilaian Tugas Mahasiswa"
-        : "MANUAL BOOK MAHASISWA - AYCINLEARN LMS\n1. Jadwal Kuliah Hari Ini, Progres Pertemuan, Riwayat Presensi & Scan QR\n2. Akses Materi Pertemuan 1-16 (10 Mata Kuliah)\n3. Pretest & Posttest Evaluasi Belajar\n4. Upload Tugas via Google Drive / Foto / Perangkat";
+      let title = "Manual_Book_Mahasiswa_aycinLearn.txt";
+      let text = "MANUAL BOOK MAHASISWA - AYCINLEARN LMS\n1. Jadwal Kuliah Hari Ini, Progres Pertemuan, Riwayat Presensi & Scan QR\n2. Akses Materi Pertemuan 1-16 (10 Mata Kuliah)\n3. Pretest & Posttest Evaluasi Belajar\n4. Upload Tugas via Google Drive / Foto / Perangkat";
+      if (currentUserRole === 'admin') {
+        title = "Manual_Book_Admin_aycinLearn.txt";
+        text = "MANUAL BOOK ADMINISTRATOR - AYCINLEARN LMS\n1. Monitoring Statistik Sistem & Kirim Pengumuman Global\n2. Kelola Akun Pengguna (Mahasiswa & Dosen)\n3. Kelola Daftar Mata Kuliah Prodi S1 PTI\n4. Moderasi Materi Pertemuan 1-16 & Forum Diskusi";
+      } else if (currentUserRole === 'dosen') {
+        title = "Manual_Book_Dosen_aycinLearn.txt";
+        text = "MANUAL BOOK DOSEN - AYCINLEARN LMS\nDosen: Muhammad Hakiki, S.Pd., M.Pd.\nMata Kuliah: Pengembangan Bahan Ajar\n1. Jadwal Mengajar Hari Ini & Senin - Jumat\n2. QR Presensi & Daftar Hadir Mahasiswa\n3. Upload Materi PDF, Video MP4 & Link YouTube\n4. Buat Soal Pretest/Posttest & Penilaian Tugas Mahasiswa";
+      }
       const blob = new Blob([text], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1606,7 +2112,18 @@
     // NOTIFIKASI DINAMIS
     function openNotifModal() {
       const body = document.getElementById('notif-list-body');
-      if (currentUserRole === 'dosen') {
+      if (currentUserRole === 'admin') {
+        body.innerHTML = `
+          <div class="p-2.5 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-100 dark:border-amber-900">
+            <p class="font-bold text-amber-700 dark:text-amber-300">Backup Database Harian Selesai</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Seluruh data presensi, nilai kuis, dan materi 10 mata kuliah tersinkronisasi.</p>
+          </div>
+          <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900">
+            <p class="font-bold text-emerald-700 dark:text-emerald-300">195 Mahasiswa & 7 Dosen Aktif</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Tidak ada kendala autentikasi akun pada semester berjalan.</p>
+          </div>
+        `;
+      } else if (currentUserRole === 'dosen') {
         body.innerHTML = `
           <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900">
             <p class="font-bold text-emerald-700 dark:text-emerald-300">36 Tugas Baru Dikumpulkan</p>
@@ -1747,7 +2264,6 @@
       ]
     };
 
-    // JADWAL MENGAJAR DOSEN MUHAMMAD HAKIKI, S.PD., M.PD. (SENIN - JUMAT)
     const scheduleDataDosen = {
       senin: [
         { nama: "Pengembangan Bahan Ajar", sks: "2 SKS", jam: "08.40 - 10.20", ruang: "A10.02.02", kelas: "2025A", mhsCount: "39 Mahasiswa", progress: 93 }
@@ -1833,9 +2349,7 @@
       });
     }
 
-    // ========================================================
     // DATABASE MATERI LENGKAP (16 PERTEMUAN UNTUK 10 MATA KULIAH)
-    // ========================================================
     let selectedPertemuan = 9;
 
     const sessionTopicsByCourse = {
@@ -2023,7 +2537,7 @@
           items.unshift({
             type: item.type,
             title: item.title,
-            meta: `${item.type.toUpperCase()} • Diunggah Dosen • Pertemuan ${pert}`,
+            meta: `${item.type.toUpperCase()} • Diunggah ${currentUserRole === 'admin' ? 'Admin' : 'Dosen'} • Pertemuan ${pert}`,
             fileName: item.url,
             youtubeUrl: item.url,
             topic: topicTitle
@@ -2161,9 +2675,7 @@
       showAppToast(`Materi Pertemuan ${pert} berhasil diunduh!`);
     }
 
-    // ========================================================
     // UPLOAD TUGAS (GOOGLE DRIVE / GOOGLE FOTO / FILE PERANGKAT)
-    // ========================================================
     let selectedTaskFileName = "";
     let selectedTaskSource = "";
 
@@ -2247,9 +2759,7 @@
       document.getElementById('btn-submit-tugas').innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Terkumpul (${selectedTaskSource})</span>`;
     }
 
-    // ========================================================
     // RUANG DISKUSI PER MATA KULIAH
-    // ========================================================
     const diskusiMessagesByCourse = {
       "Pengembangan Bahan Ajar": [
         { sender: "Muhammad Hakiki, S.Pd., M.Pd.", role: "Dosen", time: "08.45", text: "Selamat pagi rekan-rekan mahasiswa. Silakan diskusikan kendala penyusunan e-modul interaktif berbasis model ADDIE di forum ini." },
@@ -2273,6 +2783,7 @@
       container.innerHTML = '';
       diskusiMessagesByCourse[course].forEach(msg => {
         const isMe = (msg.sender === "Anda" || msg.sender === currentUserName);
+        const roleBadgeColor = msg.role === 'Admin' ? 'text-amber-600' : (msg.role === 'Dosen' ? 'text-emerald-600' : 'text-indigo-600');
         const div = document.createElement('div');
         div.className = isMe
           ? "bg-indigo-600 text-white p-3 rounded-2xl rounded-br-sm ml-8 shadow-sm space-y-1"
@@ -2280,7 +2791,7 @@
 
         div.innerHTML = `
           <div class="flex justify-between items-center text-[10px]">
-            <span class="font-extrabold ${isMe ? 'text-indigo-200' : (msg.role === 'Dosen' ? 'text-emerald-600' : 'text-indigo-600')}">${msg.sender} • ${msg.role}</span>
+            <span class="font-extrabold ${isMe ? 'text-indigo-200' : roleBadgeColor}">${msg.sender} • ${msg.role}</span>
             <span class="${isMe ? 'text-indigo-200' : 'text-slate-400'}">${msg.time}</span>
           </div>
           <p class="text-xs leading-relaxed">${msg.text}</p>
@@ -2302,9 +2813,10 @@
       const timeStr = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')}`;
 
       if (!diskusiMessagesByCourse[course]) diskusiMessagesByCourse[course] = [];
+      const senderRoleLabel = currentUserRole === 'admin' ? "Admin" : (currentUserRole === 'dosen' ? "Dosen" : "Mahasiswa");
       diskusiMessagesByCourse[course].push({
         sender: currentUserName,
-        role: currentUserRole === 'dosen' ? "Dosen" : "Mahasiswa",
+        role: senderRoleLabel,
         time: timeStr,
         text: text
       });
@@ -2313,9 +2825,7 @@
       renderDiskusiMessages();
     }
 
-    // ========================================================
     // PRETEST & POSTTEST
-    // ========================================================
     let currentTestType = 'pretest';
     const testData = {
       pretest: [
@@ -2493,6 +3003,12 @@
 
       if (tab === 'home') {
         renderHomeTodayCourses();
+      }
+      if (tab === 'jadwal' && currentUserRole === 'admin') {
+        renderAdminCoursesList();
+      }
+      if (tab === 'tugas' && currentUserRole === 'admin') {
+        renderAdminUsersList();
       }
       if (tab === 'kuis') {
         if (currentUserRole === 'dosen') renderDosenSoalList();
